@@ -212,6 +212,14 @@
 
 ---
 
+## HomeLab 3.0
+
+> <sup>Re: [#1999](https://github.com/Lissy93/dashy/issues/1999)</sup>
+
+![screenshot-homelab-3](https://pixelflare.cc/alicia/dashy/12-skoogee-homelab-3)
+
+---
+
 ## Morning Dashboard
 
 > Displayed on my smart screen between 05:00 - 08:00, and includes all the info that I usually check before leaving for work
@@ -223,6 +231,16 @@
 ## Yet Another Homelab
 
 ![screenshot-yet-another-homelab](https://raw.githubusercontent.com/Lissy93/dashy/master/docs/showcase/9-home-lab-oblivion.png)
+
+---
+
+## NMDashboard
+
+> By [@alexNMD](https://github.com/alexNMD) <sup>Re: [#2319](https://github.com/Lissy93/dashy/issues/2319)</sup>
+
+> I preferred the flexibility of Grafana dashboards over the built-in widgets for integrating Glances Exporter data.
+
+![screenshot-nmdashboard](https://github.com/user-attachments/assets/7e8fde0f-8f31-4bf5-a661-5a2fd1cf229c)
 
 ---
 

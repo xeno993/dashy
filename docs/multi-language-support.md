@@ -18,7 +18,7 @@ You can manually select your language in the UI. Under the Config Menu, click th
 
 ### Config File
 
-You can also set your language in the config file. Specify the ISO code of one of the supported languages, under `appConfig.lang`. For example:
+You can also set your language in the config file. Specify the ISO code of one of the supported languages, under `appConfig.language`. For example:
 
 ```yaml
 appConfig:
@@ -27,13 +27,13 @@ appConfig:
 
 ### Available Languages
 
-At the time of writing the following languages are supported: `en`, `zh-CN`, `nl`, `fr`, `de`, `es`, `sl`, `it`, `pt`, `ru`, `ar`, `hi`, `ja`, but an up-to-date list of all implemented translations can be found in [`./src/utils/languages.js`](https://github.com/Lissy93/dashy/blob/master/src/utils/languages.js).  Languages are specified by their 2-digit [ISO-639 code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes), or sometimes a 4-digit code if it's a regional dialect.
+At the time of writing the following languages are supported: `en`, `en-GB`, `ar`, `bg`, `bn`, `cs`, `da`, `de`, `el`, `es`, `fr`, `gl`, `hi`, `hu`, `it`, `ja`, `ko`, `nb`, `nl`, `pl`, `pt`, `ro`, `ru`, `sk`, `sl`, `sv`, `sw`, `tr`, `uk`, `zh-CN`, `zh-TW`, but an up-to-date list of all implemented translations can be found in [`./src/utils/languages.js`](https://github.com/Lissy93/dashy/blob/master/src/utils/languages.js).  Languages are specified by their 2-digit [ISO-639 code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes), or sometimes a 4-digit code if it's a regional dialect.
 
 ---
 
 ## Adding a new Language
 
-Dashy is using [vue-i18n](https://vue-i18n.intlify.dev/guide/) to manage multi-language support.
+Dashy is using [vue-i18n](https://vue-i18n.intlify.dev/guide/introduction.html) to manage multi-language support.
 
 Adding a new language is pretty straightforward, with just three steps:
 
@@ -64,33 +64,37 @@ Using [`en.json`](https://github.com/Lissy93/dashy/tree/master/src/assets/locale
 
 ### 3. Add your file to the app
 
-In [`./src/utils/languages.js`](https://github.com/Lissy93/dashy/tree/master/src/utils/languages.js), you need to do 2 small things:
-
-First import your new translation file, do this at the top of the page.
-E.g. `import de from '@/assets/locales/de.json';`
-
-Second, add it to the array of languages, e.g:
+In [`./src/utils/languages.js`](https://github.com/Lissy93/dashy/tree/master/src/utils/languages.js), add your language's metadata to the `languages` array:
 
 ```javascript
 export const languages = [
-  {
-    name: 'English',
-    code: 'en',
-    locale: en,
-    flag: '🇬🇧',
-  },
-  {
-    name: 'German', // The name of your language
-    code: 'de', // The ISO code of your language
-    locale: de, // The name of the file you imported (no quotes)
-    flag: '🇩🇪', // An optional flag emoji
-  },
+  { name: 'English', code: 'en', flag: '🇬🇧' },
+  { name: 'German', code: 'de', flag: '🇩🇪' }, // The name, ISO code, and flag emoji for your language
 ];
 ```
 
 You can also add your new language to the readme, under the [Language Switching](https://github.com/Lissy93/dashy#language-switching-) section and optionally include your name/ username if you'd like to be credited for your work. Done!
 
 If you are not comfortable with making pull requests, or do not want to modify the code, then feel free to instead send the translated file to me, and I can add it into the application. I will be sure to credit you appropriately.
+
+---
+
+## Checking Translation Coverage
+
+We've got a short test/lint script for verifying translation files are complete and valid, and to show per-language coverage report.
+
+```bash
+yarn validate-locales
+```
+
+This will run the following checks:
+- Ensure all locale files are registered, present and parsable (failure)
+- Non-existing translations used in the code, not present in en.json (failure)
+- Translations in en.json never used anywhere in the code (warn)
+- Translations in other locales not used in en.json or code (warn)
+- Missing translations in other locales compared to en.json (coverage report)
+
+This script is located in [`tests/locales/check-locales.js`](https://github.com/lissy93/dashy/blob/master/tests/locales/check-locales.js), and can be executed directly, or with `yarn validate-locales` and is also run as part of the CI workflow on PRs.
 
 ---
 
@@ -146,7 +150,7 @@ Which will render:
 Hello Alicia!
 ```
 
-There are many other advanced features, including  Pluralization,  Datetime & Number Formatting, Message Support and more, all of which are outlined in the [Vue-i18n Docs](https://vue-i18n.intlify.dev/guide/).
+There are many other advanced features, including  Pluralization,  Datetime & Number Formatting, Message Support and more, all of which are outlined in the [Vue-i18n Docs](https://vue-i18n.intlify.dev/guide/introduction.html).
 
 ### Basic Example
 

@@ -1,36 +1,34 @@
 
 <h1 align="center">Dashy</h1>
 <p align="center">
-  <i>Dashy helps you organize your self-hosted services by making them accessible from a single place</i>
+  <i>The most customizable dashboard for self-hosters</i><br>
+  <b>Dashy is the homepage for your homelab</b>
    <br/>
   <img width="120" src="https://i.ibb.co/yhbt6CY/dashy.png" />
   <br/>
   <b><a href="./docs/showcase.md">User Showcase</a></b> | <b><a href="https://demo.dashy.to">Live Demo</a></b> | <b><a href="./docs/quick-start.md">Getting Started</a></b> | <b><a href="https://dashy.to/docs">Documentation</a></b> | <b><a href="https://github.com/Lissy93/dashy">GitHub</a></b>
 </p>
 
----
+<h4><p align="center">Kindly sponsored by</p></h4>
 
-<p align="center">
-<sup>Dashy is kindly sponsored by <a href="https://ssdnodes.com/dashy">SSD Nodes</a> - Affordable VPS hosting for self-hosters</sup><br>
-  <a href="https://ssdnodes.com/dashy" target="_blank">
-    <img src="https://pixelflare.cc/alicia/sponsors/ssd-nodes-sponsorship.png" width="400" alt="SSD Nodes" />
-  </a>
-</p>
-
-<p align="center">
-<br>
-<sup>Dashy is kindly sponsored by <a href="https://umbrel.com?ref=dashy">Umbrel</a> - the personal home cloud and OS for self-hosting</sup><br>
-<a href="https://umbrel.com?ref=dashy">
-<img width="400" src="https://cdn.as93.net/sponsors/umbrel-banner.jpg" />
-</a>
-</p>
-
-<p align="center">
-<sup>Dashy is kindly sponsored by <a href="https://www.testmuai.com/?utm_medium=sponsor&utm_source=dashy">TestMu AI</a> - The world’s first full-stack Agentic AI Quality Engineering platform</sup><br>
-  <a href="https://www.testmuai.com/?utm_medium=sponsor&utm_source=dashy" target="_blank">
-    <img src="https://cdn.as93.net/sponsors/test-mu-ai.png" width="400" alt="LambdaTest" />
-  </a>
-</p>
+<table align="center">
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://umbrel.com?ref=dashy" target="_blank">
+        <img src="https://cdn.as93.net/sponsors/umbrel-banner.jpg" width="280" alt="Umbrel"><br>
+        <b>Umbrel</b>
+      </a><br>
+      <sub>Personal home cloud and OS for self-hosting</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://www.testmuai.com/?utm_medium=sponsor&utm_source=dashy" target="_blank">
+        <img src="https://cdn.as93.net/sponsors/test-mu-ai.png" width="280" alt="TestMu AI"><br>
+        <b>TestMu AI</b>
+      </a><br>
+      <sub>Full-stack Agentic AI Quality Engineering platform</sub>
+    </td>
+  </tr>
+</table>
 
 <details>
   <summary><b>Table of Contents</b></summary>
@@ -48,21 +46,19 @@
   - [📊 Widgets](#widgets-)
   - [🔐 Authentication](#authentication-)
   - [👓 Alternate Views](#alternate-views-)
-  - [🖱️ Opening Methods](#opening-methods-)
+  - [🖱️ Opening Methods](#opening-methods-%EF%B8%8F)
   - [🔎 Searching and Shortcuts](#searching-and-shortcuts-)
-  - [⚙️ Config Editor](#config-editor-)
+  - [⚙️ Config Editor](#config-editor-%EF%B8%8F)
   - [☁ Cloud Backup & Sync](#cloud-backup--sync-)
   - [🌎 Language Switching](#language-switching-)
   - [📃 Multi-Page Support](#multi-page-support-)
 - **Community**
   - [📊 System Requirements](#system-requirements-)
-  - [🙋‍♀️ Support](#support-)
+  - [🙋‍♀️ Support](#support-%E2%80%8D%EF%B8%8F)
   - [💖 Supporting Dashy](#supporting-dashy-)
   - [🏆 Credits](#credits-)
   - [🧱 Developing](#developing-)
-  - [🗞️ Release Schedule](#release-schedule-)
   - [📘 Documentation](#documentation-)
-  - [🛣️ Roadmap](#roadmap-)
   - [🙌 Alternatives](#alternatives-)
   - [📜 License](#license-)
     
@@ -71,13 +67,13 @@
 
 ## Features 🌈
 - 📃 Support for multiple pages
-- 🚦 Real-time status monitoring for each of your apps/links
+- 🚦 Real-time status monitoring for each of your apps/links/hosts
 - 📊 Use widgets to display info and dynamic content from self-hosted services
 - 🔎 Instant search by name, domain, or tags + customizable hotkeys & keyboard shortcuts
 - 🎨 Many built-in color themes, with UI color editor and support for custom CSS
 - 🧸 Many icon options - Font-Awesome, homelab icons, auto-fetching Favicon, images, emojis, etc.
 - 💂 Optional authentication with multi-user access, configurable privileges, and SSO support
-- 🌎 Multi-language support, with 10+ human-translated languages, and more on the way
+- 🌎 Multi-language support, with 30+ human-translated languages, and more on the way
 - ☁ Optional, encrypted, free off-site cloud backup and restore feature available
 - 💼 A workspace view, for easily switching between multiple apps simultaneously
 - 🛩️ A minimal view, for use as a fast-loading browser Startpage
@@ -96,11 +92,11 @@
 
 ## Demo ⚡
 
-**Live Instances**: [Demo 1](https://demo.dashy.to) (Live Demo) ┆ [Demo 2](https://live.dashy.to) (Dashy Links) ┆ [Demo 3](https://dev.dashy.to) (Dev Preview)
+**Live Instances**: ~~[Demo](https://demo.dashy.to) (Live Demo)~~ ┆ [Dev Preview](https://dev.dashy.to) (Dev Preview)
 
 **Screenshots**: Checkout the [Showcase](./docs/showcase.md), to see example dashboards from the community
 
-**Spin up your own demo**: [![One-Click Deploy with PWD](https://img.shields.io/badge/Play--with--Docker-Deploy-2496ed?style=flat-square&logo=docker)](https://labs.play-with-docker.com/?stack=https://raw.githubusercontent.com/Lissy93/dashy/master/docker-compose.yml) or [`docker run -p 8080:8080 lissy93/dashy`](./docs/quick-start.md)
+**Try it yourself**: [`docker run -p 8080:8080 lissy93/dashy`](./docs/quick-start.md)
 
 
 <p align="center">
@@ -118,31 +114,38 @@
 
 ### Deploying from Docker Hub 🐳
 
-You will need [Docker](https://docs.docker.com/get-docker/) installed on your system
+You will need [Docker](https://docs.docker.com/get-started/get-docker/) installed on your system
 
-```
-docker run -p 8080:8080 lissy93/dashy
+```bash
+docker run -p 4000:8080 lissy93/dashy
 ```
 
 Or
 
-```docker
+```bash
 docker run -d \
   -p 4000:8080 \
-  -v /root/my-local-conf.yml:/app/user-data/conf.yml \
+  -v /path/to/your/user-data:/app/user-data \
   --name my-dashboard \
   --restart=always \
   lissy93/dashy:latest
 ```
-[![Dashy on Docker Hub](https://dockeri.co/image/lissy93/dashy)](https://hub.docker.com/r/lissy93/dashy)
 
-See also: [examples with Docker Compose](./docs/deployment.md#using-docker-compose). Dashy is also available via GHCR, and tags for other architectures (`arm32v7`, `arm64v8`, etc.) and set versions are supported
+To use with compose, see our sample [`docker-compose.yml`](https://github.com/lissy93/dashy/blob/master/docker-compose.yml).
 
-> Once you've got Dashy running, see [App Management Docs](./docs/management.md) for info on using health checks, updating, backups, web-server configs, logs, performance, security, and more.
+The mounted `/app/user-data` directory **must** contain at least a `conf.yml`.
+It can also hold sub-config files, item icons, fonts, custom CSS, or anything else you want served from the web root.
+
+Dashy is distributed both on [DockerHub](https://hub.docker.com/r/lissy93/dashy) (`lissy93/dashy`) and [GHCR](https://github.com/lissy93/dashy/pkgs/container/dashy) (`ghcr.io/lissy93/dashy`).
+
+You can either use `:latest` or pin to specific versions (like `4.0.0`).
+All images are multi-arch (works on amd64 and arm64).
+
+> Once you've got Dashy running, see [the docs](https://dashy.to/docs/) for configuration references and usage guides.
 
 ### Deploying from Source 🔨
 
-You will need [git](https://git-scm.com/downloads), the latest or LTS version of [Node.js](https://nodejs.org/) and _(optionally)_ [Yarn](https://yarnpkg.com/) installed on your system.
+You'll need up-to-date Node LTS installed, as well as git and `yarn` enabled.
 
 - Clone the Repo: `git clone https://github.com/Lissy93/dashy.git` and `cd dashy`
 - Configuration: Fill in your settings in `./user-data/conf.yml`
@@ -150,21 +153,21 @@ You will need [git](https://git-scm.com/downloads), the latest or LTS version of
 - Build: `yarn build`
 - Run: `yarn start`
 
-> See docs: [Full list of Dashy's commands](./docs/management.md#basic-commands)
+> See docs: [Full list of Dashy's commands](./docs/management.md#running-commands)
 
 ### Deploy to the Cloud ☁️
 
 Dashy supports **1-Click deployments** on several popular cloud platforms. To spin up a new instance, just click a link below:
-- [<img src="https://i.ibb.co/ZxtzrP3/netlify.png" width="18"/> Deploy to Netlify](https://app.netlify.com/start/deploy?repository=https://github.com/lissy93/dashy)
-- [<img src="https://i.ibb.co/d2P1WZ7/heroku.png" width="18"/> Deploy to Heroku](https://heroku.com/deploy?template=https://github.com/Lissy93/dashy)
-- [<img src="https://i.ibb.co/Ld2FZzb/vercel.png" width="18"/> Deploy to Vercel](https://vercel.com/new/project?template=https://github.com/lissy93/dashy)
-- [<img src="https://i.ibb.co/xCHtzgh/render.png" width="18"/> Deploy to Render](https://render.com/deploy?repo=https://github.com/lissy93/dashy/tree/deploy_render)
-- [<img src="https://railway.app/brand/logo-light.png" width="18"/> Deploy to Railway](https://railway.app/template/MtdjAQ?referralCode=app)
-- [<img src="https://i.ibb.co/J7MGymY/googlecloud.png" width="18"/> Deploy to GCP](https://deploy.cloud.run/?git_repo=https://github.com/lissy93/dashy.git)
-- [<img src="https://i.ibb.co/HVWVYF7/docker.png" width="18"/> Deploy to PWD](https://labs.play-with-docker.com/?stack=https://raw.githubusercontent.com/Lissy93/dashy/master/docker-compose.yml)
-- [<img src="https://i.ibb.co/7NxnM2P/easypanel.png" width="18"/> Deploy to Easypanel](https://easypanel.io/docs/templates/dashy)
+- [<img src="https://pixelflare.cc/alicia/icons/hostinger.png/w128" width="18"/> Deploy to Hostinger](https://www.hostg.xyz/aff_c?offer_id=48&aff_id=243972&url_id=6825)
+- [<img src="https://pixelflare.cc/alicia/icons/netlify.png/w128" width="18"/> Deploy to Netlify](https://app.netlify.com/start/deploy?repository=https://github.com/lissy93/dashy)
+- [<img src="https://pixelflare.cc/alicia/icons/vercel.png/w128" width="18"/> Deploy to Vercel](https://vercel.com/new/clone?repository-url=https://github.com/lissy93/dashy)
+- [<img src="https://pixelflare.cc/alicia/icons/render.jpg/w128" width="18"/> Deploy to Render](https://render.com/deploy?repo=https://github.com/lissy93/dashy)
+- [<img src="https://railway.com/brand/logo-light.png" width="18"/> Deploy to Railway](https://railway.com/deploy/dashy)
+- [<img src="https://pixelflare.cc/alicia/icons/google-cloud-run.png/w128" width="18"/> Deploy to GCP](https://deploy.cloud.run/?git_repo=https://github.com/lissy93/dashy.git)
+- [<img src="https://pixelflare.cc/alicia/icons/easy-panel.png/w128" width="18"/> Deploy to Easypanel](https://easypanel.io/templates/dashy)
+- [<img src="https://pixelflare.cc/alicia/icons/edgeone.png" width="18"/> Deploy to EdgeOne](https://edgeone.ai/pages/new?repository-url=https://github.com/lissy93/dashy)
 
-> For more 1-click cloud deployments, see [Cloud Deployment](./docs/deployment.md#deploy-to-cloud-service)
+> For more 1-click cloud deployments, see [Cloud Deployment](./docs/deployment/cloud.md)
 
 **[⬆️ Back to Top](#dashy)**
 
@@ -222,7 +225,7 @@ The following icon types are supported:
 [simple-icons]: https://simpleicons.org/
 [material icons]: https://github.com/Templarian/MaterialDesign
 [selfh.st/icons]: https://selfh.st/icons
-[dashboard-icons]: https://github.com/WalkxCode/dashboard-icons
+[dashboard-icons]: https://github.com/homarr-labs/dashboard-icons
 
 
 <p align="center">
@@ -238,9 +241,11 @@ The following icon types are supported:
 
 > For full monitoring documentation, see: [**Status Indicators**](./docs/status-indicators.md)
 
-Dashy has an optional feature to check if each app/ service is up and responding, then display a small status indicator icon. Hovering over it will show additional stats like response time and status code.
+Dashy has two optional features to check if each app/service or host is up and responding, then display a small status indicator icon. Hovering over it will show additional stats like response time and status code.
 
-Status indicators can be globally enabled by setting `appConfig.statusCheck: true` or enabled/ disabled on a per-item basis. Status is checked on page load, but you can allow continuous polling by specifying a time interval between checks, in seconds under `appConfig.statusCheckInterval`. You can also use a different endpoint for status checking, with `statusCheckUrl`, and if needed, pass in custom headers under `statusCheckHeaders`.
+App/Service status is checked by calling an URL and analyzing its HTTP response code. Host status is checked by sending a real ping ICMP request to the host. Both checks can be done at the same time on the same item. In this case, two status indicators will show up and behave independently according to the global and item settings for each feature.
+
+Status indicators can be globally enabled by setting `appConfig.statusCheck: true` for app/service and  `appConfig.pingCheckEnabled: true` for hosts or enabled/disabled on a per-item basis. Statuses are checked on page load, but you can allow continuous polling by specifying a time interval between checks, in seconds under `appConfig.statusCheckInterval` and `appConfig.pingCheckInterval`. You can also use a different endpoint for app/service status checking, with `statusCheckUrl`, and if needed, pass in custom headers under `statusCheckHeaders`.
 
 <p align="center">
   <img alt="Status Checks demo" src="https://raw.githubusercontent.com/Lissy93/dashy/master/docs/assets/status-check-demo.gif" width="600" />
@@ -270,7 +275,7 @@ You can display dynamic content from services in the form of widgets. There are 
 
 > For full authentication documentation, see: [**Authentication**](./docs/authentication.md)
 
-Dashy has full support for secure single-sign-on using [Keycloak](https://www.keycloak.org/) for secure, easy authentication, see [setup docs](/docs/authentication.md#keycloak) for a full usage guide.
+Dashy has full support for secure single-sign-on using [Keycloak](https://www.keycloak.org/) or any [OIDC](/docs/authentication.md#oidc) provider for secure, easy authentication, see [setup docs](/docs/authentication.md#keycloak) for a full usage guide.
 
 There is also a basic auth feature, which doesn't require additional setup. To enable this, add an `auth` attribute under `appConfig`, containing an array of `users`, each with a username, SHA-256 hashed password and optional user type. Basic auth also supports several access control features, including read-only guest access and granular controls.
 
@@ -316,12 +321,14 @@ You can change the view from the UI, using the switch icon in the top-right corn
 
 > For full documentation on views and opening methods, see: [**Alternate Views**](./docs/alternate-views.md)
 
-There are several different ways you can launch apps. You can specify the default opening method for any given item under the `target` attribute or set a site-wide default under `appConfig.defaultOpeningMethod`. Right-click on an item to item for all options. The following options are supported:
+There are several different ways you can launch apps. You can specify the default opening method for any given item under the `target` attribute or set a site-wide default under `appConfig.defaultOpeningMethod`. Right-click on an item for all options. The following options are supported:
 - `sametab` - The app will be launched in the current tab
 - `newtab` - The app will be launched in a new tab (or use Ctrl + Click)
+- `newwindow` - The app will be launched in a new browser window
 - `modal` - Launch app in a resizable/ movable popup modal on the current page (or use Alt + Click)
 - `workspace` - Changes to Workspace view and launches app
 - `clipboard` - Copy the app's URL to your system clipboard
+- `parent` - Opens in the parent browsing context, if Dashy is nested in an iframe
 - `top` - Opens in the top-most browsing context, useful if you're accessing Dashy through an iframe
 
 **[⬆️ Back to Top](#dashy)**
@@ -399,7 +406,7 @@ Under the config menu, you can export, view, backup, or reset app config and edi
 
 Dashy has an **optional** built-in feature for securely backing up your config to a hosted cloud service and then restoring it on another instance. This is useful not only for backing up your configuration off-site but also enables Dashy to be used without having to write a YAML config file.
 
-All data is fully E2E encrypted before being sent to the backend (done in [`CloudBackup.js`](https://github.com/Lissy93/dashy/blob/master/src/utils/CloudBackup.js) using [crypto.js](https://github.com/brix/crypto-js) 's AES method). The data is then sent to a [Cloudflare worker](https://developers.cloudflare.com/workers/learning/how-workers-works) and stored in a [KV](https://developers.cloudflare.com/workers/learning/how-kv-works) data store.
+All data is fully E2E encrypted before being sent to the backend (done in [`CloudBackup.js`](https://github.com/Lissy93/dashy/blob/master/src/utils/CloudBackup.js) using [crypto.js](https://github.com/brix/crypto-js) 's AES method). The data is then sent to a [Cloudflare worker](https://developers.cloudflare.com/workers/reference/how-workers-works/) and stored in a [KV](https://developers.cloudflare.com/kv/concepts/how-kv-works/) data store.
 
 **[⬆️ Back to Top](#dashy)**
 
@@ -412,30 +419,36 @@ Dashy supports multiple languages and locales. When available, your language sho
 
 #### Supported Languages
 - 🇬🇧 **English**: `en` - _Default_
-- 🇦🇪 **Arabic**: `ar` - _Auto-generated_
+- 🇬🇧 **English (British)**: `en-GB`
+- 🇦🇪 **Arabic**: `ar` - Contributed by **[@kayedspace](https://github.com/kayedspace)** and **[@Mohamed-Almarag](https://github.com/Mohamed-Almarag)**
+- 🇦🇿 **Azerbaijani**: `az` - Contributed by **[@jamalkamaladdin](https://github.com/jamalkamaladdin)**
 - 🇧🇩 **Bengali**: `bn` - Contributed by **[@soaibsafi](https://github.com/soaibsafi)**
 - 🇧🇬 **Bulgarian**: `bg` - Contributed by **[@asenov](https://github.com/asenov)**
-- 🇨🇳 **Chinese**: `cn` - Contributed by **[@FormatToday](https://github.com/FormatToday)**
+- 🇨🇳 **Chinese**: `zh-CN` - Contributed by **[@FormatToday](https://github.com/FormatToday)**
 - 🇨🇿 **Czech**: `cs` - Contributed by **[@Tuzi555](https://github.com/Tuzi555)**
 - 🇩🇰 **Danish**: `da` - Contributed by **[@lordpansar](https://github.com/lordpansar)**
 - 🇳🇱 **Dutch**: `nl` - Contributed by **[@evroon](https://github.com/evroon)**
 - 🇫🇷 **French**: `fr` - Contributed by **[@EVOTk](https://github.com/EVOTk)**
 - 🇩🇪 **German**: `de` - Contributed by **[@Niklashere](https://github.com/Niklashere)**
 - 🇬🇷 **Greek**: `el` - Contributed by **[@aviolaris](https://github.com/aviolaris)**
-- 🇮🇳 **Hindi**: `hi` - _Auto-generated_
+- 🇮🇳 **Hindi**: `hi` - _Auto-generated_ (needs human review!)
 - 🇭🇺 **Hungarian**: `hu` - Contributed by **[@apgyorfi](https://github.com/apgyorfi)**
+- 🇮🇩 **Indonesian**: `id` - Contributed by **[@Yoruxyv](https://github.com/Yoruxyv)**
 - 🇮🇹 **Italian**: `it` - Contributed by **[@alexdelprete](https://github.com/alexdelprete)**
-- 🇯🇵 **Japanese**: `ja` - _Auto-generated_
-- 🇰🇷 **Korean**: `ko` - Contributed by **[@boggy-cs](https://github.com/boggy-cs)**
+- 🇯🇵 **Japanese**: `ja` - Contributed by **[@oka4shi](https://github.com/oka4shi)**
+- 🇰🇷 **Korean**: `ko` - Contributed by **[@Bogyie](https://github.com/Bogyie)**
+- 🇰🇬 **Kyrgyz**: `ky` - Contributed by **[@nulpek](https://github.com/nulpek)**
 - 🇳🇴 **Norwegian Bokmål**: `nb` - Contributed by **[@rubjo](https://github.com/rubjo)**
 - 🇵🇱 **Polish**: `pl` - Contributed by **[@skaarj1989](https://github.com/skaarj1989)**
 - 🇵🇹 **Portuguese**: `pt` - Contributed by **[@LeoColman](https://github.com/LeoColman)**
+- 🇷🇴 **Romanian**: `ro` - Contributed by **[@z3r0l1nk](https://github.com/z3r0l1nk)**
 - 🛰️ **Galician**: `gl` - Contributed by **[@pvillaverde](https://github.com/pvillaverde)**
-- 🇷🇺 **Russian**: `ru` -Contributed by **[@sasetz](https://github.com/sasetz)**
+- 🇷🇺 **Russian**: `ru` - Contributed by **[@sasetz](https://github.com/sasetz)**
 - 🇸🇰 **Slovak**: `sk` - Contributed by **[@Smexhy](https://github.com/Smexhy)**
 - 🇸🇮 **Slovenian**: `sl` - Contributed by **[@UrekD](https://github.com/UrekD)**
 - 🇪🇸 **Spanish**: `es` - Contributed by **[@lu4t](https://github.com/lu4t)**
 - 🇸🇪 **Swedish**: `sv` - Contributed by **[@BOZG](https://github.com/BOZG)**
+- 🇰🇪 **Kiswahili**: `sw` - Contributed by **[@Daniel-wambua](https://github.com/Daniel-wambua)**
 - 🇹🇼 **Traditional Chinese**: `zh-TW` - Contributed by **[@stanly0726](https://github.com/stanly0726)**
 - 🇹🇷 **Turkish**: `tr` - Contributed by **[@imsakg](https://github.com/imsakg)**
 - 🇺🇦 **Ukrainian**: `uk` - Contributed by **[@allozavrr](https://github.com/allozavrr)**
@@ -452,7 +465,7 @@ I would love Dashy to be available to everyone without language being a barrier 
 
 > For full multi-page documentation, see: [**Pages & Sections**](./docs/pages-and-sections.md)
 
-Within your dashboard, you can have as many sub-pages as you require. To load additional pages, specify a name, and path to a config file under `pages`. The config file can be either local (stored in `/public`), or remote (located anywhere accessible).
+Within your dashboard, you can have as many sub-pages as you require. To load additional pages, specify a name, and path to a config file under `pages`. The config file can be either local (stored in `/app/user-data`), or remote (located anywhere accessible).
 
 ```yaml
 pages:
@@ -478,20 +491,15 @@ pages:
 
 ## System Requirements 📊
 
-If running on bare metal, Dashy requires [Node](https://nodejs.org/en/) V 16.0.0 or later, LTS (16.13.2) is recommended.
+If running on bare metal, Dashy requires [Node](https://nodejs.org/en/) LTS (22.22+, 24.15+ or 26+).
 
-If running in Docker container, the recommended base image is Alpine (3.15)
+If running in Docker, the image supports `amd64` and `arm64` (32-bit ARM is not supported).
 
-The hardware requirements vary depending on where and how you are running Dashy. Generally speaking, on a bare-metal system or Docker container, 1GB of memory should be more than enough, and depending on whether you are using your own assets, then 1GB of disk space should be sufficient. 
+The hardware requirements vary depending on where and how you are running Dashy. Generally speaking, on a bare-metal system or Docker container, 256MB of memory should be more than enough, and around 250MB of disk space, plus whatever your own assets need.
 
 If you are using one of the 1-click cloud deployment methods, serving the app through a CDN or using a static hosting provider, then there are no specific requirements, as the built app is just a series of static JS files, and so is very light-weight.
 
-Dashy also wells run on low-powered ARM-based single board computers, such as a Raspberry Pi (tested on Pi 3)
-
-**Browser Support**
-![Chrome](https://raw.githubusercontent.com/alrra/browser-logos/master/src/chrome/chrome_48x48.png) | ![Firefox](https://raw.githubusercontent.com/alrra/browser-logos/master/src/firefox/firefox_48x48.png) | ![IE](https://raw.githubusercontent.com/alrra/browser-logos/master/src/edge/edge_48x48.png) | ![Opera](https://raw.githubusercontent.com/alrra/browser-logos/master/src/opera/opera_48x48.png) | ![Safari](https://raw.githubusercontent.com/alrra/browser-logos/master/src/safari/safari_48x48.png)
---- | --- | --- | --- | --- |
-Latest ✔ | Latest ✔ | 10+ ✔ | Latest ✔ | 6.1+ ❌ |
+Dashy also runs well on low-powered ARM-based single board computers, such as a Raspberry Pi (tested on Pi 3)
 
 **[⬆️ Back to Top](#dashy)**
 
@@ -499,11 +507,9 @@ Latest ✔ | Latest ✔ | 10+ ✔ | Latest ✔ | 6.1+ ❌ |
 
 ## Support 🙋‍♀️
 
-If you're having trouble getting Dashy up and running, or have a question about usage or configuration, feel free to ask. The best place to do this is via [the Discussions](https://github.com/Lissy93/dashy/discussions).
+If you're having trouble getting Dashy up and running, or have a question about usage or configuration, feel free to ask. The best place to do this is via [the Discussions](https://github.com/Lissy93/dashy/discussions). If you've found something which isn't working as it should, please raise a bug by [opening a ticket](https://github.com/Lissy93/dashy/issues/new/choose).
 
-If you've found something which isn't working as it should, please raise a bug by [opening a ticket](https://github.com/Lissy93/dashy/issues/new/choose).
-
-It's best to check the [docs](./docs), [previous issues](https://github.com/Lissy93/dashy/issues?q=label%3A%22%F0%9F%A4%B7%E2%80%8D%E2%99%82%EF%B8%8F+Question%22+) and [troubleshooting guide](./docs/troubleshooting.md) first.
+It's best to check the [docs](./docs), prior issues and our dedicated [troubleshooting guide](https://dashy.to/docs/troubleshooting) first.
 
 **[⬆️ Back to Top](#dashy)**
 
@@ -518,7 +524,6 @@ If you're using Dashy and would like to help support its development, then that 
 Several areas that we need a bit of help with at the moment are:
 - Translating - Help make Dashy available to non-native English speakers by [adding your language](./docs/multi-language-support.md#adding-a-new-language)
 - Donate a small amount by [Sponsoring @Lissy93 on GitHub](https://github.com/sponsors/Lissy93) and receive some extra perks!
-- Complete a [short survey](https://survey.typeform.com/to/gl0L68ou) to have your say about future features
 - Share your dashboard in the [Showcase](https://github.com/Lissy93/dashy/blob/master/docs/showcase.md#dashy-showcase-), to inspire others
 - Spread the word by sharing Dashy or a screenshot of your dashboard to help new users discover it
 - Submit a PR to add a new feature, fix a bug, update the docs, add a theme, widget or something else
@@ -538,13 +543,10 @@ Thank you so much to everyone who has helped with Dashy so far; every contributi
 
 Huge thanks to the sponsors helping to support Dashy's development!
 
-![sponsors badge](https://readme-contribs.as93.net/sponsors/lissy93)
+[![sponsors badge](https://readme-contribs.as93.net/sponsors/lissy93?perRow=12&shape=squircle)](https://github.com/sponsors/lissy93)
 
 #### Contributors
-[![contributors badge](https://readme-contribs.as93.net/contributors/lissy93/dashy?perRow=12&limit=96)](./docs/credits.md)
-
-#### Stats
-[![Stats](https://repobeats.axiom.co/api/embed/48546e3c768d38c450ba136e32c0992bcf58ad73.svg "Repobeats analytics image")](https://github.com/Lissy93/dashy/blob/master/docs/credits.md)
+[![contributors badge](https://readme-contribs.as93.net/contributors/lissy93/dashy?perRow=12&shape=squircle)](https://github.com/lissy93/dashy/graphs/contributors)
 
 **[⬆️ Back to Top](#dashy)**
 
@@ -554,9 +556,8 @@ Huge thanks to the sponsors helping to support Dashy's development!
 
 > For full development documentation, see: [**Developing**](./docs/developing.md)
 
-[![Open Project in VS Code](https://img.shields.io/badge/Open_in-VS_Code-863cfc?style=flat-square&logo=visualstudiocode)](https://open.vscode.dev/Lissy93/Dashy)
-[![Open in GitPod](https://img.shields.io/badge/Open_in-GitPod-ffae33?style=flat-square&logo=gitpod)](https://gitpod.io/#github.com/lissy93/dashy.git)
-[![Open in GitHub Code Spaces](https://img.shields.io/badge/Open_in-Code%20Spaces-131313?style=flat-square&logo=github)](https://github.dev/Lissy93/dashy)
+[![Open Project in VS Code](https://img.shields.io/badge/Open_in-VS_Code-863cfc?style=flat-square&logo=visualstudiocode)](https://vscode.dev/github/Lissy93/Dashy)
+[![Open in GitHub Codespaces](https://img.shields.io/badge/Open_in-Codespaces-131313?style=flat-square&logo=github)](https://codespaces.new/Lissy93/dashy)
 
 Before getting started, you'll need [Git](https://git-scm.com/downloads), [Node](https://nodejs.org/en/download/) and optionally [Yarn](https://yarnpkg.com/) (run `npm i -g yarn`) installed.
 
@@ -596,7 +597,7 @@ If you're new to web development, I've put together a short [list of resources](
 - 💾 [Backup & Restore](/docs/backup-restore.md) - Guide to backing up config with Dashy's cloud sync feature
 - 🧸 [Icons](/docs/icons.md) - Outline of all available icon types for sections and items, with examples
 - 🌐 [Multi-Language Support](/docs/multi-language-support.md) - Switching languages, and adding a new locales
-- 🚦 [Status Indicators](/docs/status-indicators.md) - Using Dashy to monitor uptime and status of your apps
+- 🚦 [Status Indicators](/docs/status-indicators.md) - Using Dashy to monitor uptime and status of your apps, services and hosts
 - 🔍 [Searching  & Shortcuts](/docs/searching.md) - Searching, launching methods + keyboard shortcuts
 - 🎨 [Theming](/docs/theming.md) - Complete guide to applying, writing and modifying themes + styles
 - 📊 [Widgets](/docs/widgets.md) - List of all dynamic content widgets, with usage guides and examples
@@ -610,21 +611,10 @@ If you're new to web development, I've put together a short [list of resources](
 - 🗞️ [Release Workflow](/docs/release-workflow.md) - Info about releases, CI and automated tasks
 
 #### Misc
-- 🔐 [Privacy & Security](/docs/privacy.md) - List of requests, potential issues, and security resources
+- 🔐 [Privacy](/docs/privacy.md) - List of all network requests and data storage
+- 🛡️ [Security](/docs/security.md) - Security features, threat model, and hardening resources
 - 📄 [License](/LICENSE) - Copy of the MIT License
-- ⚖️ [Legal](/.github/LEGAL.md) - Licenses of direct dependencies
 - 📏 [Code of Conduct](/.github/CODE_OF_CONDUCT.md) - Contributor Covenant Code of Conduct
-- 🌳 [Changelog](/.github/CHANGELOG.md) - Details of recent changes, and historical versions
-
-**[⬆️ Back to Top](#dashy)**
-
----
-
-## Roadmap 🛣️
-
-For upcoming features that will be released in the near future, see the [**Current Roadmap**](https://github.com/Lissy93/dashy/discussions/405)
-
-For past updates, see the [**Changelog**](/.github/CHANGELOG.md)
 
 **[⬆️ Back to Top](#dashy)**
 
@@ -636,7 +626,7 @@ A few self-hosted web apps serve a similar purpose to Dashy. If you're looking f
 - [Flame](https://github.com/pawelmalak/flame) by @pawelmalak (`MIT`)
 - [HomeDash2](https://lamarios.github.io/Homedash2)
 - [Homer](https://github.com/bastienwirtz/homer) (`Apache License 2.0`)
-- [Organizr](https://organizr.app/) (`GPL-3.0 License`)
+- [Organizr](https://github.com/causefx/Organizr) (`GPL-3.0 License`)
 - [Heimdall](https://github.com/linuxserver/Heimdall) (`MIT`)
 - [Smashing](https://github.com/Smashing/smashing) (`MIT`)
 - See more 👉 [Awesome Self-Hosted](https://github.com/awesome-selfhosted/awesome-selfhosted#personal-dashboards)
@@ -649,7 +639,7 @@ A few self-hosted web apps serve a similar purpose to Dashy. If you're looking f
 Dashy is Licensed under [MIT X11](https://en.wikipedia.org/wiki/MIT_License)
 
 ```
-Copyright © 2021-2024 Alicia Sykes <https://aliciasykes.com>
+Copyright © Alicia Sykes <https://aliciasykes.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this
 software and associated documentation files (the "Software"), to deal in the Software
@@ -686,7 +676,7 @@ For more info, see TLDR Legal's [Explanation of MIT](https://tldrlegal.com/licen
 
 <!-- License + Copyright -->
 <p  align="center">
-  <i>© <a href="https://aliciasykes.com">Alicia Sykes</a> 2024</i><br>
+  <i>© <a href="https://aliciasykes.com">Alicia Sykes</a> 2019 - 2026</i><br>
   <i>Licensed under <a href="https://gist.github.com/Lissy93/143d2ee01ccc5c052a17">MIT</a></i><br>
   <a href="https://github.com/lissy93"><img src="https://i.ibb.co/4KtpYxb/octocat-clean-mini.png" /></a><br>
   <sup>Thanks for visiting :)</sup>
@@ -705,4 +695,3 @@ For more info, see TLDR Legal's [Explanation of MIT](https://tldrlegal.com/licen
               |     /          |     /     ~-.     ~- _
               |_____|          |_____|         ~ - . _ _~_-_
 -->
-

@@ -9,6 +9,7 @@ Dashy has support for displaying dynamic content in the form of widgets. There a
   - [Weather](#weather)
   - [Weather Forecast](#weather-forecast)
   - [RSS Feed](#rss-feed)
+  - [Calendar](#calendar)
   - [Image](#image)
   - [Public IP Address](#public-ip)
   - [IP Blacklist Checker](#ip-blacklist)
@@ -24,6 +25,7 @@ Dashy has support for displaying dynamic content in the form of widgets. There a
   - [Public Holidays](#public-holidays)
   - [Covid-19 Status](#covid-19-status)
   - [Sports Scores](#sports-scores)
+  - [Live Tennis](#live-tennis)
   - [News Headlines](#news-headlines)
   - [TFL Status](#tfl-status)
   - [Stock Price History](#stock-price-history)
@@ -44,7 +46,6 @@ Dashy has support for displaying dynamic content in the form of widgets. There a
   - [Minecraft Server](#minecraft-server)
 - **[Self-Hosted Services Widgets](#self-hosted-services-widgets)**
   - [System Info](#system-info)
-  - [Cron Monitoring](#cron-monitoring-health-checks)
   - [CPU History](#cpu-history-netdata)
   - [Memory History](#memory-history-netdata)
   - [System Load History](#load-history-netdata)
@@ -66,14 +67,15 @@ Dashy has support for displaying dynamic content in the form of widgets. There a
   - [Nextcloud System](#nextcloud-system)
   - [Nextcloud Stats](#nextcloud-stats)
   - [Nextcloud PHP OPcache](#nextcloud-php-opcache-stats)
+  - [Ntfy stream](#ntfy-stream)
   - [Proxmox lists](#proxmox-lists)
   - [Sabnzbd](#sabnzbd)
   - [Gluetun VPN Info](#gluetun-vpn-info)
   - [Drone CI Build](#drone-ci-builds)
   - [Filebrowser](#filebrowser)
   - [Linkding](#linkding)
-  - [Uptime Kuma](#uptime-kuma)
   - [Uptime Kuma Status Page](#uptime-kuma-status-page)
+  - [Uptime Kuma](#uptime-kuma)
   - [Tactical RMM](#tactical-rmm)
 - **[System Resource Monitoring](#system-resource-monitoring)**
   - [CPU Usage Current](#current-cpu-usage)
@@ -90,6 +92,8 @@ Dashy has support for displaying dynamic content in the form of widgets. There a
   - [Resource Usage Alerts](#resource-usage-alerts)
   - [Public & Private IP](#ip-address)
   - [CPU Temperature](#cpu-temp)
+  - [GPU](#gpu)
+  - [Compact Metrics](#compact-metrics)
 - **[Dynamic Widgets](#dynamic-widgets)**
   - [Iframe Widget](#iframe-widget)
   - [HTML Embed Widget](#html-embedded-widget)
@@ -100,6 +104,7 @@ Dashy has support for displaying dynamic content in the form of widgets. There a
   - [Widget Usage Guide](#widget-usage-guide)
   - [Continuous Updates](#continuous-updates)
   - [Proxying Requests](#proxying-requests)
+  - [Ignoring Certificate Errors](#ignoring-certificate-errors)
   - [Handling Secrets](#handling-secrets)
   - [Setting Timeout](#setting-timeout)
   - [Adding Labels](#adding-labels)
@@ -118,7 +123,7 @@ Dashy has support for displaying dynamic content in the form of widgets. There a
 
 A simple, live-updating time and date widget with time-zone support. All fields are optional.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/clock.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/clock" /></p>
 
 #### Options
 
@@ -151,7 +156,7 @@ _No external data requests._
 
 A simple, live-updating local weather component, showing temperature, conditions and more info.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/weather.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/weather" /></p>
 
 #### Options
 
@@ -159,10 +164,11 @@ A simple, live-updating local weather component, showing temperature, conditions
 --- | --- | --- | ---
 **`apiKey`** | `string` |  Required | Your OpenWeatherMap API key. You can get one for free at [openweathermap.org](https://openweathermap.org/)
 **`city`** | `string` | Required | A city name to use for fetching weather. This can also be a state code or country code, following the ISO-3166 format
+**`cityId`** | `number` |  _Optional_ | An OpenWeatherMap numeric city ID, used to disambiguate cities that share a name. You can find the ID in the URL of the city's page on [openweathermap.org](https://openweathermap.org/) (e.g. `2643743` for London, GB). If provided, this will override the `city` option
 **`units`** | `string` |  _Optional_ | The units to use for displaying data, can be either `metric` or `imperial`. Defaults to `metric`
 **`hideDetails`** | `boolean` |  _Optional_ | If set to `true`, the additional details (wind, humidity, pressure, etc) will not be shown. Defaults to `false`
-**`lat`** | `number` |  _Optional_ | To show weather for a specific location, you can provide the latitude and longitude coordinates. If provided, this will override the `city` option
-**`lon`** | `number` |  _Optional_ | To show weather for a specific location, you can provide the latitude and longitude coordinates. If provided, this will override the `city` option
+**`lat`** | `number` |  _Optional_ | To show weather for a specific location, you can provide the latitude and longitude coordinates. If provided, this will override the `city` and `cityId` options
+**`lon`** | `number` |  _Optional_ | To show weather for a specific location, you can provide the latitude and longitude coordinates. If provided, this will override the `city` and `cityId` options
 
 #### Example
 
@@ -186,17 +192,20 @@ A simple, live-updating local weather component, showing temperature, conditions
 
 ### Weather Forecast
 
-Displays the weather (temperature and conditions) for the next few days for a given location. Note that this requires either the free [OpenWeatherMap Student Plan](https://home.openweathermap.org/students), or the Premium Plan.
+Displays the weather (temperature and conditions) for the next few days for a given location.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/weather-forecast.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/weather-forecast" /></p>
 
 #### Options
 
 **Field** | **Type** | **Required** | **Description**
 --- | --- | --- | ---
-**`apiKey`** | `string` |  Required | Your OpenWeatherMap API key. You can get one at [openweathermap.org](https://openweathermap.org/) or for free via the [OWM Student Plan](https://home.openweathermap.org/students)
+**`apiKey`** | `string` |  Required | Your OpenWeatherMap API key. You can get one for free at [openweathermap.org](https://openweathermap.org/)
 **`city`** | `string` | Required | A city name to use for fetching weather. This can also be a state code or country code, following the ISO-3166 format
-**`numDays`** | `number` |  _Optional_ | The number of days to display of forecast info to display. Defaults to `4`, max `16` days
+**`cityId`** | `number` |  _Optional_ | An OpenWeatherMap numeric city ID, used to disambiguate cities that share a name. You can find the ID in the URL of the city's page on [openweathermap.org](https://openweathermap.org/) (e.g. `2643743` for London, GB). If provided, this will override the `city` option
+**`lat`** | `number` |  _Optional_ | Latitude for a specific location. If provided alongside `lon`, this will override the `city` and `cityId` options
+**`lon`** | `number` |  _Optional_ | Longitude for a specific location. If provided alongside `lat`, this will override the `city` and `cityId` options
+**`numDays`** | `number` |  _Optional_ | The number of days to display of forecast info to display. Defaults to `6`, and the free API covers about 5 days ahead
 **`units`** | `string` |  _Optional_ | The units to use for displaying data, can be either `metric` or `imperial`. Defaults to `metric`
 **`hideDetails`** | `boolean` |  _Optional_ | If set to `true`, the additional details (wind, humidity, pressure, etc) will not be shown. Defaults to `false`
 
@@ -215,7 +224,7 @@ Displays the weather (temperature and conditions) for the next few days for a gi
 
 - **CORS**: 🟢 Enabled
 - **Auth**: 🔴 Required
-- **Price**: 🔴 Premium (free for personal use only)
+- **Price**: 🟠 Free plan
 - **Privacy**: _See [OWM Privacy Policy](https://openweather.co.uk/privacy-policy)_
 
 ---
@@ -224,7 +233,7 @@ Displays the weather (temperature and conditions) for the next few days for a gi
 
 Display news and updates from any RSS-enabled service.
 
-<p align="center"><img width="600" src="https://storage.googleapis.com/as93-screenshots/dashy/rss.png" /></p>
+<p align="center"><img width="600" src="https://pixelflare.cc/alicia/dashy/rss" /></p>
 
 #### Options
 
@@ -255,6 +264,83 @@ Display news and updates from any RSS-enabled service.
 
 ---
 
+### Calendar
+
+Shows upcoming events from any calendar that publishes an iCalendar (`.ics`) feed. Works with Nextcloud, Google, Proton, iCloud, Outlook, Radicale,  Baïkal, etc.
+
+Note that this needs to be proxied through Dashy, since calendar providers don't send CORS headers.
+`webcal://` links are accepted, same as `https://`.
+Recurring events, exceptions and moved occurrences are all expanded, and times are converted to your browser's timezone.
+Events already underway stay listed until they end, and calendars with no `name` set use the name their feed publishes.
+
+#### Options
+
+**Field** | **Type** | **Required** | **Description**
+--- | --- | --- | ---
+**`calendarUrl`** | `string` or `array` |  Required | The URL of your ICS feed. Pass an array to combine several, each either a URL or an object with `url`, plus optional `name` and `color`
+**`days`** | `number` |  _Optional_ | How many days ahead to show. Min: `1`, max: `365`. Defaults to `7`
+**`limit`** | `number` |  _Optional_ | Maximum number of events to show. Defaults to `10`
+**`hideAllDay`** | `boolean` |  _Optional_ | If `true`, all-day events are omitted
+**`showLocation`** | `boolean` |  _Optional_ | If `true`, shows each event's location under its title
+**`showDescription`** | `boolean` |  _Optional_ | If `true`, shows each event's description under its title
+**`startDate`** | `string` |  _Optional_ | Show events from this date instead of today, e.g. `2026-09-03`
+
+#### Example
+
+```yaml
+- type: calendar
+  options:
+    calendarUrl: https://nextcloud.example.com/remote.php/dav/public-calendars/AbCdEf123?export
+    days: 14
+```
+
+Combining calendars, and colour-coding them:
+
+```yaml
+- type: calendar
+  options:
+    limit: 15
+    calendarUrl:
+      - url: https://calendar.google.com/calendar/ical/xxxx/private-xxxx/basic.ics
+        name: Personal
+        color: '#5cabca'
+      - url: webcal://p12-calendars.icloud.com/published/2/xxxx
+        name: Family
+        color: '#e8j54a'
+```
+
+#### Getting your feed URL
+
+**Provider** | **Where to find it**
+--- | ---
+Nextcloud | Calendar → **⋯** → _Copy subscription link_, then append `?export`. Or, for a private calendar, use `https://user:app-password@host/remote.php/dav/calendars/user/calendar-name?export`
+Google | Settings → _Settings for my calendars_ → **Integrate calendar** → _Secret address in iCal format_
+Proton | Settings → Calendars → _Share with anyone_. Requires a paid plan, and the link must be set to **Full view**
+iCloud | Right-click the calendar → _Share Calendar_ → **Public Calendar**
+Outlook | Settings → Calendar → _Shared calendars_ → **Publish a calendar**, choosing the ICS link
+
+#### Keeping your URL private
+
+A calendar URL is a password in disguise: anyone who has it can read your calendar. Since widget options are sent to the browser, don't put a secret feed URL directly in your config if other people can view your dashboard. Instead, set it as an environment variable prefixed with `DASHY_`, and reference the name:
+
+```yaml
+- type: calendar
+  options:
+    calendarUrl: DASHY_MY_CALENDAR
+```
+
+The proxy substitutes the real value server-side, so the URL never reaches the browser.
+
+#### Info
+
+- **CORS**: 🔴 Proxied
+- **Auth**: 🟠 Optional (a secret or authenticated feed URL, where the calendar isn't public)
+- **Price**: 🟢 Free
+- **Host**: Self-Hosted or Managed
+- **Privacy**: _No third-party service is used; Dashy fetches your feed directly_
+
+---
+
 ### Image
 
 Displays an image.
@@ -269,7 +355,7 @@ If you'd like to embed a live screenshot, of all or just part of a website, then
 
 Or what about showing a photo of the day? Try `https://source.unsplash.com/random/400x300` or `https://picsum.photos/400/300`
 
-<p align="center"><img width="300" src="https://storage.googleapis.com/as93-screenshots/dashy/image.png" /></p>
+<p align="center"><img width="300" src="https://pixelflare.cc/alicia/dashy/image" /></p>
 
 #### Options
 
@@ -295,26 +381,36 @@ Unless image fetched from remote source, no external data request is made.
 
 ### Public IP
 
-Often find yourself searching "What's my IP", just so you can check your VPN is still connected? This widget displays your public IP address, along with ISP name and approx location. Data can be fetched from either [IpApi.co](https://ipapi.co/), [IP-API.com](https://ip-api.com/), [IpGeolocation.io](https://ipgeolocation.io/) or [IP2Location.io](https://ip2location.io/).
+Displays your public IP address, ISP and approximate location.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/public-ip.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/public-ip" /></p>
 
 #### Options
 
-_All fields are optional._
-
 **Field** | **Type** | **Required** | **Description**
 --- | --- | --- | ---
-**`provider`** | `string` |  _Optional_ | The name of the service to fetch IP address from. Can be either `ipapi.co`, `ip-api`, `ipgeolocation` or `ip2location.io`. Defaults to `ipapi.co`. Note, `ip-api` doesn't work on HTTPS, and if you set to `ipgeolocation` or `ip2location.io` then you must also provide an API key
-**`apiKey`** | `string` |  _Optional_ | Only required if provider is set to `ipgeolocation` or `ip2location.io`. You can get a free IPGeolocation API key [here](https://ipgeolocation.io/signup.html) or a free IP2Location.io API key [here](https://ip2location.io/pricing)
+**`provider`** | `string` |  _Optional_ | One of `ipinfo` _(default)_, `freeipapi`, `ipquery`, `ip-api`, or `ipgeolocation`. See the table below
+**`apiKey`** | `string` |  _Optional_ | Required for `ipgeolocation`. Optional for `ipinfo` (a [free token](https://ipinfo.io/signup) raises the rate limit from ~1k/day to ~50k/month)
+**`hideLocation`** | `boolean` |  _Optional_ | Set to `true` to hide the flag, ISP name and city/region — only the IP address is shown. Defaults to `false`
 
 #### Example
+
+Default (no options needed)
 
 ```yaml
 - type: public-ip
 ```
 
-Or
+Using `ip-api` via the proxy (gets server IP, because of `useProxy`)
+
+```yaml
+- type: public-ip
+  useProxy: true
+  options:
+    provider: ip-api
+```
+
+Using `ipgeolocation` with a key:
 
 ```yaml
 - type: public-ip
@@ -323,13 +419,27 @@ Or
     apiKey: xxxxxxxxxxxxxxx
 ```
 
+> [!TIP]
+> Setting `useProxy: true` makes the lookup happen from Dashy's server instead of your browser, so the upstream API returns the public IP of the machine running Dashy, whereas without `useProxy` it will show your public IP.
+
+#### Supported providers
+
+**Provider** | **Key** | **Proxy** | **Notes**
+--- | --- | --- | ---
+`ipinfo` _(default)_ | 🟢 Not needed / 🟠 Optional | 🟢 Not needed | Service from [ipinfo.io](https://ipinfo.io/). Keyless gives ~1k/day; a [free token](https://ipinfo.io/signup) raises this to ~50k/month. Sometimes blocked by adblockers.
+`freeipapi` | 🟢 Not needed | 🟢 Not needed | Keyless, 60 req/min via [freeipapi.com](https://freeipapi.com/).
+`ipquery` | 🟢 Not needed | 🟢 Not needed | Modern keyless API from [ipquery.io](https://ipquery.io/). Includes VPN/Tor/datacenter risk flags in the raw response.
+`ip-api` | 🟢 Not needed | 🔴 **Required** | [ip-api.com](https://ip-api.com/) is HTTP-only on the free tier, so the proxy is needed to avoid mixed-content errors.
+`ipgeolocation` | 🔴 **Required** | 🟢 Not needed | Get a free key from [ipgeolocation.io](https://ipgeolocation.io/signup.html).
+
+
 #### Info
 
-- **CORS**: 🟢 Enabled
-- **Auth**: 🟠 Optional
+- **CORS**: 🟢 Enabled (only `provider: ip-api` needs the proxy)
+- **Auth**: 🟠 Optional (only `ipgeolocation` requires a key, and `ipinfo` is optional)
 - **Price**: 🟢 Free
 - **Host**: Managed Instance Only
-- **Privacy**: _See [IPGeoLocation Privacy Policy](https://ipgeolocation.io/privacy.html) or [IP-API Privacy Policy](https://ip-api.com/docs/legal) or [IP2Location.io Privacy Policy](https://ip2location.io/privacy-policy)
+- **Privacy**: See the policy for whichever provider you choose: [freeipapi.com](https://freeipapi.com/), [ipinfo.io](https://ipinfo.io/privacy-policy), [ipquery.io](https://ipquery.io/), [ip-api.com](https://ip-api.com/docs/legal), [IPGeoLocation](https://ipgeolocation.io/privacy.html).
 
 ---
 
@@ -337,7 +447,7 @@ Or
 
 Notice certain web pages aren't loading? This widget quickly shows which blacklists your IP address (or host, or email) appears on, using data from [blacklistchecker.com](https://blacklistchecker.com/).
 
-<p align="center"><img width="600" src="https://storage.googleapis.com/as93-screenshots/dashy/ip-blacklist.png" /></p>
+<p align="center"><img width="600" src="https://pixelflare.cc/alicia/dashy/ip-blacklist" /></p>
 
 #### Options
 
@@ -369,14 +479,14 @@ Notice certain web pages aren't loading? This widget quickly shows which blackli
 
 Keep an eye on the expiry dates of your domain names, using public whois records fetched from [whoapi.com](https://whoapi.com/). Click the domain name to view additional info, like registrar, name servers and date last updated.
 
-<p align="center"><img width="600" src="https://storage.googleapis.com/as93-screenshots/dashy/domain-monitor.png" /></p>
+<p align="center"><img width="600" src="https://pixelflare.cc/alicia/dashy/domain-monitor" /></p>
 
 #### Options
 
 **Field** | **Type** | **Required** | **Description**
 --- | --- | --- | ---
 **`domain`** | `string` |  Required | The domain to check
-**`apiKey`** | `string` |  Required | You can get your free API key from [my.whoapi.com](https://my.whoapi.com/user/signup)
+**`apiKey`** | `string` |  Required | Get your API key from [my.whoapi.com](https://my.whoapi.com/user/signup), requires a [paid plan](https://whoapi.com/whois-api-pricing/)
 **`showFullInfo`** | `boolean` |  _Optional_ | If set to true, the toggle-full-info panel will be open by default
 
 #### Example
@@ -397,7 +507,7 @@ Keep an eye on the expiry dates of your domain names, using public whois records
 
 - **CORS**: 🟢 Enabled
 - **Auth**: 🔴 Required
-- **Price**: 🟠 Free Plan (10,000 requests)
+- **Price**: 🔴 Paid only, no free plan
 - **Host**: Managed Instance Only
 - **Privacy**: _See [WhoAPI Privacy Policy](https://whoapi.com/privacy-policy/)_
 
@@ -407,7 +517,7 @@ Keep an eye on the expiry dates of your domain names, using public whois records
 
 Keep track of price changes of your favorite crypto assets. Data is fetched from [CoinGecko](https://www.coingecko.com/). All fields are optional.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/crypto-prices.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/crypto-prices" /></p>
 
 #### Options
 
@@ -455,7 +565,7 @@ Or
 
 Shows recent price history for a given crypto asset, using price data fetched from [CoinGecko](https://www.coingecko.com/)
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/crypto-price-history.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/crypto-price-history" /></p>
 
 #### Options
 
@@ -490,7 +600,7 @@ Shows recent price history for a given crypto asset, using price data fetched fr
 
 Keep track of your crypto balances and see recent transactions. Data is fetched from [BlockCypher](https://www.blockcypher.com/dev/)
 
-<p align="center"><img width="600" src="https://storage.googleapis.com/as93-screenshots/dashy/crypto-wallet.png" /></p>
+<p align="center"><img width="600" src="https://pixelflare.cc/alicia/dashy/crypto-wallet" /></p>
 
 #### Options
 
@@ -523,7 +633,7 @@ Keep track of your crypto balances and see recent transactions. Data is fetched 
 
 Display your coding summary. [Code::Stats](https://codestats.net/) is a free and open source app that aggregates statistics about your programming activity. Dashy supports both the public instance, as well as self-hosted versions.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/code-stats.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/code-stats" /></p>
 
 #### Options
 
@@ -559,7 +669,7 @@ Display your coding summary. [Code::Stats](https://codestats.net/) is a free and
 
 Shows your Mullvad VPN connection status, as well as server info. Fetched from [am.i.mullvad.net](https://mullvad.net/en/check/)
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/mullvad.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/mullvad" /></p>
 
 #### Options
 
@@ -587,13 +697,13 @@ _No Options._
 
 This widget display email addresses / aliases from addy.io. Click an email address to copy to clipboard, or use the toggle switch to enable/ disable it. Shows usage stats (bandwidth, used aliases etc), as well as total messages received, blocked and sent. Works with both self-hosted and managed instances of addy.io.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/addy.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/addy" /></p>
 
 #### Options
 
 **Field** | **Type** | **Required** | **Description**
 --- | --- | --- | ---
-**`apiKey`** | `string` |  Required | Your addy.io API Key / Personal Access Token. You can generate this under [Account Settings](https://app.addy.io/settings)
+**`apiKey`** | `string` |  Required | Your addy.io API Key / Personal Access Token. You can generate this under [API Settings](https://app.addy.io/settings/api)
 **`hostname`** | `string` |  _Optional_ | If your self-hosting addy.io, then supply the host name. By default it will use the public hosted instance
 **`apiVersion`** | `string` |  _Optional_ | If you're using an API version that is not version `v1`, then specify it here
 **`limit`** | `number` |  _Optional_ | Limit the number of emails shown per page. Defaults to `10`
@@ -606,7 +716,7 @@ This widget display email addresses / aliases from addy.io. Click an email addre
 #### Example
 
 ```yaml
-  - type: anonaddy
+  - type: addy
     options:
       apiKey: "xxxxxxxxxxxxxxxxxxxxxxxx\
         xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\
@@ -628,20 +738,21 @@ This widget display email addresses / aliases from addy.io. Click an email addre
 
 ### Vulnerability Feed
 
-Keep track of recent security advisories and vulnerabilities, with optional filtering by score, exploits, vendor and product. All fields are optional.
+Keep track of recent security advisories and vulnerabilities, with optional filtering by score, exploits, vendor and product. Using data from [NIST Vulnerability API](https://nvd.nist.gov/developers/vulnerabilities). All fields are optional.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/cve.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/cve" /></p>
 
 #### Options
 
 **Field** | **Type** | **Required** | **Description**
 --- | --- | --- | ---
-**`sortBy`** | `string` |  _Optional_ | The sorting method. Can be either `publish-date`, `last-update` or `cve-code`. Defaults to `publish-date`
-**`limit`** | `number` |  _Optional_ | The number of results to fetch. Can be between `5` and `30`, defaults to `10`
-**`minScore`** | `number` |  _Optional_ | If set, will only display results with a CVE score higher than the number specified. Can be a number between `0` and `9.9`. By default, vulnerabilities of all CVE scores are shown
-**`hasExploit`** | `boolean` |  _Optional_ | If set to `true`, will only show results with active exploits. Defaults to `false`
-**`vendorId`** | `number` |  _Optional_ | Only show results from a specific vendor, specified by ID. See [Vendor Search](https://www.cvedetails.com/vendor-search.php) for list of vendors. E.g. `23` (Debian), `26` (Microsoft), `23682` (CloudFlare)
-**`productId`** | `number` |  _Optional_ | Only show results from a specific app or product, specified by ID. See [Product Search](https://www.cvedetails.com/product-search.php) for list of products. E.g. `28125` (Docker), `34622` (NextCloud), `50211` (Portainer), `95391` (ProtonMail)
+**`cveTag`** | `string` |  _Optional_ | This parameter returns only the CVE records that include the provided cveTag. Options are **disputed**, **unsupported-when-assigned** or **exclusively-hosted-service**
+**`limit`** | `number` |  _Optional_ | The number of results to fetch. Can be between `5` and `30`, defaults to `5`
+**`cvssV2Severity`** | `string` |  _Optional_ | This parameter returns only the CVEs that match the provided CVSSv2 qualitative severity rating. Options are **LOW**, **MEDIUM**, **HIGH** or **CRITICAL**
+**`cvssV3Severity`** | `string` |  _Optional_ | This parameter returns only the CVEs that match the provided CVSSv3 qualitative severity rating. Options are **LOW**, **MEDIUM**, **HIGH** or **CRITICAL**
+**`cvssV4Severity`** | `string` |  _Optional_ | This parameter returns only the CVEs that match the provided CVSSv4 qualitative severity rating. Options are **LOW**, **MEDIUM**, **HIGH** or **CRITICAL**
+**`keywordSearch`** | `string` |  _Optional_ | This parameter returns only the CVEs where a word or phrase is found in the current description
+**`apiKey`** | `string` |  _Optional_ | Without a key you're limited to 5 requests every 30 seconds. You can get a free API key from [here](https://nvd.nist.gov/developers/request-an-api-key)
 
 #### Example
 
@@ -654,17 +765,15 @@ or
 ```yaml
 - type: cve-vulnerabilities
   options:
-    sortBy: publish-date
-    productId: 28125
-    hasExploit: false
-    minScore: 5
+    cveTag: disputed
+    cvssV2Severity: CRITICAL
     limit: 30
 ```
 
 #### Info
 
 - **CORS**: 🟠 Proxied
-- **Auth**: 🟢 Not Required
+- **Auth**: 🟢 Not Required (free apiKey recommended for multiple widgets)
 - **Price**: 🟢 Free
 - **Host**: Managed
 - **Privacy**: _See [CVE Details Privacy Policy](https://www.cvedetails.com/privacy.php)_
@@ -675,7 +784,7 @@ or
 
 Display current FX rates in your native currency. Hover over a row to view more info, or click to show rates in that currency.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/currencies.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/currencies" /></p>
 
 #### Options
 
@@ -715,7 +824,7 @@ Counting down to the next day off work? This widget displays upcoming public hol
 
 Note, config for this widget is case-sensitive (see [#1268](https://github.com/Lissy93/dashy/issues/1268))
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/holidays.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/holidays" /></p>
 
 #### Options
 
@@ -733,7 +842,7 @@ Note, config for this widget is case-sensitive (see [#1268](https://github.com/L
 - type: public-holidays
   options:
     country: GB
-    region: LND
+    state: LND
     holidayType: all
     monthsToShow: 12
     lang: en
@@ -753,7 +862,7 @@ Note, config for this widget is case-sensitive (see [#1268](https://github.com/L
 
 Keep track of the current COVID-19 status. Optionally also show cases by country, and a time-series chart. Uses live data from various sources, computed by [disease.sh](https://disease.sh/)
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/covid.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/covid" /></p>
 
 #### Options
 
@@ -800,7 +909,7 @@ Or
 
 Show recent scores and upcoming matches from your favorite sports team. Data is fetched from [TheSportsDB.com](https://www.thesportsdb.com/). From the UI, you can click any other team to view their scores and upcoming games, or click a league name to see all teams.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/sports.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/sports" /></p>
 
 #### Options
 
@@ -831,11 +940,58 @@ Show recent scores and upcoming matches from your favorite sports team. Data is 
 
 ---
 
+### Live Tennis
+
+Live tennis scores from the ATP and WTA tours, updating in place. Each match shows both players with their per-set game scores, the current game points, and a marker against whoever is serving. Set the `status` option to show upcoming or recently finished matches instead. Data is from [LiveTennisAPI](https://livetennisapi.com/).
+
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/tennis-scores" /></p>
+
+#### Options
+
+**Field** | **Type** | **Required** | **Description**
+--- | --- | --- | ---
+**`apiKey`** | `string` | Required | Your LiveTennisAPI key. The [free plan](https://livetennisapi.com/subscribe/free) needs no card, and is enough for this widget
+**`status`** | `string` | _Optional_ | Which matches to show: `live`, `upcoming` or `completed`. Defaults to `live`
+**`limit`** | `number` | _Optional_ | Maximum number of matches to show, defaults to `5`
+**`hideRankings`** | `boolean` | _Optional_ | Set to `true` to hide each player's world ranking, defaults to `false`
+**`hideTournament`** | `boolean` | _Optional_ | Set to `true` to hide the tournament name, defaults to `false`
+
+#### Example
+
+```yaml
+- type: live-tennis
+  options:
+    apiKey: twjp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+    limit: 5
+```
+
+Showing the next matches due on court, instead of those in play:
+
+```yaml
+- type: live-tennis
+  options:
+    apiKey: twjp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+    status: upcoming
+    hideRankings: true
+```
+
+#### Info
+
+- **CORS**: 🟢 Enabled (no proxy needed)
+- **Auth**: 🔴 Required
+- **Price**: 🟠 Free plan (30 requests / minute)
+- **Host**: Managed Instance Only
+- **Privacy**: [LiveTennisAPI Privacy Policy](https://livetennisapi.com/privacy)
+
+The widget refreshes every 60 seconds by default, which sits comfortably inside the free plan's rate limit. You can change this with the standard `updateInterval` option, but note that several widgets sharing one key all count against the same limit.
+
+---
+
 ### News Headlines
 
 Displays the latest news, click to read full article. Date is fetched from various news sources using [Currents API](https://currentsapi.services/en)
 
-<p align="center"><img width="380" src="https://storage.googleapis.com/as93-screenshots/dashy/news.png" /></p>
+<p align="center"><img width="380" src="https://pixelflare.cc/alicia/dashy/news" /></p>
 
 #### Options
 
@@ -872,7 +1028,7 @@ Displays the latest news, click to read full article. Date is fetched from vario
 
 Shows real-time tube status of the London Underground. All fields are optional.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/tfl.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/tfl" /></p>
 
 #### Options
 
@@ -911,9 +1067,9 @@ Shows real-time tube status of the London Underground. All fields are optional.
 
 ### Stock Price History
 
-Shows recent price history for a given publicly-traded stock or share
+Shows recent daily price history for a given publicly-traded stock or share
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/stocks.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/stocks" /></p>
 
 #### Options
 
@@ -922,6 +1078,7 @@ Shows recent price history for a given publicly-traded stock or share
 **`apiKey`** | `string` |  Required | API key for [Alpha Vantage](https://www.alphavantage.co/), you can get a free API key [here](https://www.alphavantage.co/support/#api-key)
 **`stock`** | `string` | Required | The stock symbol for the asset to fetch data for
 **`priceTime`** | `string` |  _Optional_ | The time to fetch price for. Can be `high`, `low`, `open` or `close`. Defaults to `high`
+**`dataPoints`** | `number` | _Optional_ | Number of days to plot, between `6` and `99`. Defaults to `30`
 **`chartColor`** | `string` | _Optional_ | Color of the chart value. Defaults to `--widget-text-color` which inherits dashboard primary color
 **`chartHeight`** | `number` | _Optional_ | The height of rendered chart in px. Defaults to `300`
 
@@ -938,7 +1095,7 @@ Shows recent price history for a given publicly-traded stock or share
 
 - **CORS**: 🟢 Enabled
 - **Auth**: 🔴 Required
-- **Price**: 🟠 Free plan (up to 500 requests/day)
+- **Price**: 🟠 Free plan (up to 25 requests/day)
 - **Host**: Managed Instance Only
 - **Privacy**: _See [AlphaVantage Privacy Policy](https://www.alphavantage.co/privacy/)_
 
@@ -948,7 +1105,7 @@ Shows recent price history for a given publicly-traded stock or share
 
 Renders the current Gas cost of transactions on the Ethereum network (in both GWEI and USD), along with recent historical prices. Useful for spotting a good time to transact. Uses data from [ethgas.watch](https://ethgas.watch/)
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/eth-gas.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/eth-gas" /></p>
 
 #### Options
 
@@ -974,7 +1131,7 @@ _No config options._
 
 Renders a programming or generic joke. Data is fetched from the [JokesAPI](https://github.com/Sv443/JokeAPI) by @Sv443. All fields are optional.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/joke.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/joke" /></p>
 
 #### Options
 
@@ -1038,7 +1195,7 @@ Renders a Chuck Norris quote. Data is fetched from the [ChuckNorrisAPI](https://
 
 Have a laugh with the daily comic from [XKCD](https://xkcd.com/). A classic webcomic website covering everything from Linux, math, romance, science and language. All fields are optional.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/xkcd.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/xkcd" /></p>
 
 #### Options
 
@@ -1067,7 +1224,7 @@ Have a laugh with the daily comic from [XKCD](https://xkcd.com/). A classic webc
 
 Displays airport departure and arrival flights, using data from [AeroDataBox](https://www.aerodatabox.com/). Useful if you live near an airport and often wonder where the flight overhead is going to. Hover over a row for more flight data.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/flights.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/flights" /></p>
 
 #### Options
 
@@ -1101,18 +1258,28 @@ Displays airport departure and arrival flights, using data from [AeroDataBox](ht
 
 ### Astronomy Picture of the Day
 
-Show the NASA Astronomy Picture of the Day. Data is fetched from [APOD](https://apod.nasa.gov/apod/) using [@Lissy93/go-apod](https://github.com/lissy93/go-apod) / hosted at [apod.as93.net](https://apod.as93.net/).
+Show the NASA Astronomy Picture of the Day. Data is fetched from [APOD](https://science.nasa.gov/apod/) using [@Lissy93/go-apod](https://github.com/lissy93/go-apod) / hosted at [apod.as93.net](https://apod.as93.net/).
 
 <p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/apod.png" /></p>
 
 #### Options
 
-_No config options._
+**Field** | **Type** | **Required** | **Description**
+--- | --- | --- | ---
+**`hostname`** | `string` |  _Optional_ | The URL of your own [go-apod](https://github.com/lissy93/go-apod) instance. Defaults to `https://apod.as93.net`
 
 #### Example
 
 ```yaml
 - type: apod
+```
+
+Or, using a self-hosted instance:
+
+```yaml
+- type: apod
+  options:
+    hostname: https://apod.example.com
 ```
 
 #### Info
@@ -1129,7 +1296,7 @@ _No config options._
 
 Displays currently trending projects on GitHub. Optionally specify a language and time-frame. Data is fetched from [Lissy93/gh-trending-no-cors](https://github.com/Lissy93/gh-trending-no-cors) using the GitHub API. All fields are optional.
 
-<p align="center"><img width="380" src="https://storage.googleapis.com/as93-screenshots/dashy/github-trending.png" /></p>
+<p align="center"><img width="380" src="https://pixelflare.cc/alicia/dashy/github-trending" /></p>
 
 #### Options
 
@@ -1160,57 +1327,73 @@ Displays currently trending projects on GitHub. Optionally specify a language an
 
 ### GitHub Profile Stats
 
-Display stats from your GitHub profile, using embedded cards from [anuraghazra/github-readme-stats](https://github.com/anuraghazra/github-readme-stats)
+Shows GitHub user stats (if `username`) and repos stats (for each repo in `repos`). Fetched from the GitHub API.
 
-<p align="center"><img width="380" src="https://storage.googleapis.com/as93-screenshots/dashy/github-stats.png" /></p>
+<p align="center"><img width="600" src="https://pixelflare.cc/alicia/dashy/github-stats-widget" /></p>
 
 #### Options
 
 **Field** | **Type** | **Required** | **Description**
 --- | --- | --- | ---
-**`username`** | `string` |  Required | The GitHub username to fetch info for. E.g. `lissy93`. (Not required if `hideProfileCard` and `hideLanguagesCard` are both set to `true`)
-**`hideProfileCard`** | `boolean` |  _Optional_ | If set to `true`, the users profile card will not be shown. Defaults to `false`
-**`hideLanguagesCard`** | `boolean` |  _Optional_ | If set to `true`, the users top languages card will not be shown. Defaults to `false`
-**`repos`** | `array` |  _Optional_ | If you'd like to also display stats for some GitHub repositories, then add an array or repo names here. Specified as `[username]/[repo-name]`, e.g. `lissy93/dashy`
+**`username`** | `string` |  _Optional_ | A GitHub username, e.g. `lissy93`. If this is set, a profile card is shown, if it's unset the card isn't shown
+**`repos`** | `array` |  _Optional_ | A list of repositories to show stats for, each specified as `[owner]/[repo]`, e.g. `lissy93/dashy`
+**`token`** | `string` |  _Optional_ | An optional [GitHub token](https://github.com/settings/tokens). Used to raise the API rate limit from 60 to 5,000 requests per hour (can be set directly, or as an environment variable)
 
 #### Example
 
 ```yaml
 - type: github-profile-stats
   options:
-    username: Lissy93
-    hideLanguagesCard: true
+    username: lissy93
     repos:
     - lissy93/dashy
-    - lissy93/personal-security-checklist
-    - lissy93/twitter-sentiment-visualisation
+    - lissy93/portainer-templates
+    - lissy93/web-check
 ```
+
+Or just show the user's profile card:
+```yaml
+- type: github-profile-stats
+  options:
+    username: octocat
+```
+
+Or just show repo(s)
+```yaml
+- type: github-profile-stats
+  options:
+    repos:
+    - lissy93/dashy
+```
+
 
 #### Info
 
 - **CORS**: 🟢 Enabled
-- **Auth**: 🟢 Not Required
+- **Auth**: 🟡 Optional (a `token` raises the rate limit)
 - **Price**: 🟢 Free
-- **Host**: Managed Instance or Self-Hosted (see [anuraghazra/github-readme-stats](https://github.com/anuraghazra/github-readme-stats))
+- **Host**: GitHub ([docs.github.com/en/rest](https://docs.github.com/en/rest))
 - **Privacy**: _See [GitHub's Privacy Policy](https://docs.github.com/en/github/site-policy/github-privacy-statement)_
 
 ---
 
 ### HealthChecks Status
 
-Display status of one or more HealthChecks project(s). Works with healthchecks.io and your selfhosted instance.
+Display cron job monitor status of one or more HealthChecks project(s). Works with healthchecks.io and your selfhosted instance.
 
-<p align="center"><img width="380" src="https://storage.googleapis.com/as93-screenshots/dashy/healthchecks.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/cron-monitor" /></p>
 
 #### Options
 
 **Field** | **Type** | **Required** | **Description**
 --- | --- | --- | ---
 **`host`** | `string` |  Optional | The base url of your instance, default is `https://healthchecks.io`
-**`apiKey`** | `string` or `array` |  Required | One or more API keys for your healthcheck projects. (Read-only works fine)
+**`apiKey`** | `string` (or `string[]` for multiple) |  Required | API key(s) for project(s) to monitor. Generate a separate key per project (read-only is fine), under Project --> Settings --> API Access
+
+##### Example
 
 ```yaml
-- type: HealthChecks
+- type: health-checks
   options:
     host: https://healthcheck.your-domain.de
     apiKey: 
@@ -1218,9 +1401,17 @@ Display status of one or more HealthChecks project(s). Works with healthchecks.i
       - zxywvu...
 ```
 
+Or, a single project:
+```yaml
+      - type: health-checks
+        options:
+          host: https://healthchecks.io
+          apiKey: hcw_xxxxxxxxxxxxxxxxxxxxxxxx
+```
+
 #### Info
 
-- **CORS**: 🟢 Enabled
+- **CORS**: 🟠 Proxied
 - **Auth**: 🟢 Required
 - **Price**: 🟢 Free / Paid / Self-hosted 
 - **Host**: Managed Instance or Self-Hosted (see [healthchecks/healthchecks](https://github.com/healthchecks/healthchecks))
@@ -1538,7 +1729,7 @@ This widget allows searching multiple search engines from dashy.
 
 Show an overview of how you have spent your time for the current day.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/rescue-time.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/rescue-time" /></p>
 
 #### Options
 
@@ -1612,7 +1803,7 @@ Show minecraft server status
 _See [MVG Datenschutz](https://www.mvg.de/datenschutz-mvg.html)_
 Displays info about the server which Dashy is hosted on. Includes user + host, operating system, uptime and basic memory & load data.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/system-info.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/system-info" /></p>
 
 #### Options
 
@@ -1632,42 +1823,11 @@ Note that this widget is not available if you are running Dashy in a container o
 
 ---
 
-### Cron Monitoring (Health Checks)
-
-Cron job monitoring using [Health Checks](https://github.com/healthchecks/healthchecks). Both managed and self-hosted instances are supported.
-
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/cron-monitor.png" /></p>
-
-#### Options
-
-**Field** | **Type** | **Required** | **Description**
---- | --- | --- | ---
-**`apiKey`** | `string` |  Required | A read-only API key for the project to monitor. You can generate this by selecting a Project --> Settings --> API Access. Note that you must generate a separate key for each project
-**`host`** | `string` | _Optional_ | If you're self-hosting, or using any instance other than the official (healthchecks.io), you will need to specify the host address. E.g. `https://healthchecks.example.com` or `http://cron-monitoing.local`
-
-#### Example
-
-```yaml
-- type: health-checks
-  options:
-    apiKey: XXXXXXXXX
-```
-
-#### Info
-
-- **CORS**: 🟢 Enabled
-- **Auth**: 🔴 Required
-- **Price**: 🟠 Free plan (up to 20 services, or self-host for unlimited)
-- **Host**: Managed Instance or Self-Hosted (see [GitHub - HealthChecks](https://github.com/healthchecks/healthchecks))
-- **Privacy**: _See [Health-Checks Privacy Policy](https://healthchecks.io/privacy/)_
-
----
-
 ### CPU History (NetData)
 
 Pull recent CPU usage history from NetData.
 
-<p align="center"><img width="600" src="https://storage.googleapis.com/as93-screenshots/dashy/cpu-history.png" /></p>
+<p align="center"><img width="600" src="https://pixelflare.cc/alicia/dashy/cpu-history" /></p>
 
 #### Options
 
@@ -1731,7 +1891,7 @@ Pull recent system RAM usage from NetData, and show as a breakdown of different 
 
 Pull recent load usage in 1, 5 and 15 minute intervals, from NetData.
 
-<p align="center"><img width="600" src="https://storage.googleapis.com/as93-screenshots/dashy/load-history.png" /></p>
+<p align="center"><img width="600" src="https://pixelflare.cc/alicia/dashy/load-history" /></p>
 
 #### Options
 
@@ -1763,7 +1923,7 @@ Pull recent load usage in 1, 5 and 15 minute intervals, from NetData.
 
 Displays the number of queries blocked by [Pi-Hole](https://pi-hole.net/).
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/pi-hole.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/pi-hole" /></p>
 
 #### Options
 
@@ -1783,17 +1943,7 @@ Displays the number of queries blocked by [Pi-Hole](https://pi-hole.net/).
 ```
 
 > [!TIP]
-> In order to avoid leaking secret data, both `hostname` and `apiKey` can leverage environment variables. Simply pass the name of the variable, which MUST start with `VUE_APP_`.
-
-```yaml
-- type: pi-hole-stats
-  options:
-    hostname: VUE_APP_pihole_ip
-    apiKey: VUE_APP_pihole_key
-```
-
-> [!IMPORTANT]
-> You will need to restart the server (or the docker image) if adding/editing an env var for this to be refreshed.
+> To avoid storing secrets in plaintext, both `hostname` and `apiKey` can be supplied via environment variables. See [Handling Secrets](#handling-secrets).
 
 #### Info
 
@@ -1829,17 +1979,7 @@ Displays the number of queries blocked by [Pi-Hole](https://pi-hole.net/). Use t
 ```
 
 > [!TIP]
-> In order to avoid leaking secret data, both `hostname` and `apiKey` can leverage environment variables. Simply pass the name of the variable, which MUST start with `VUE_APP_`.
-
-```yaml
-- type: pi-hole-stats-v6
-  options:
-    hostname: VUE_APP_pihole_ip
-    apiKey: VUE_APP_pihole_key
-```
-
-> [!IMPORTANT]
-> You will need to restart the server (or the docker image) if adding/editing an env var for this to be refreshed.
+> To avoid storing secrets in plaintext, both `hostname` and `apiKey` can be supplied via environment variables. See [Handling Secrets](#handling-secrets).
 
 #### Info
 
@@ -1855,7 +1995,7 @@ Displays the number of queries blocked by [Pi-Hole](https://pi-hole.net/). Use t
 
 Shows top queries that were blocked and allowed by [Pi-Hole](https://pi-hole.net/).
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/pi-hole-queries.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/pi-hole-queries" /></p>
 
 #### Options
 
@@ -1921,7 +2061,7 @@ Shows top queries that were blocked and allowed by [Pi-Hole](https://pi-hole.net
 
 Shows number of recent traffic, using allowed and blocked queries from [Pi-Hole](https://pi-hole.net/)
 
-<p align="center"><img width="500" src="https://storage.googleapis.com/as93-screenshots/dashy/pi-hole-trafic.png" /></p>
+<p align="center"><img width="500" src="https://pixelflare.cc/alicia/dashy/pi-hole-trafic" /></p>
 
 #### Options
 
@@ -1985,7 +2125,7 @@ Shows number of recent traffic, using allowed and blocked queries from [Pi-Hole]
 
 Displays the current and recent uptime of your running services, via a self-hosted instance of [StatPing](https://github.com/statping/statping)
 
-<p align="center"><img width="300" src="https://storage.googleapis.com/as93-screenshots/dashy/statping.png" /></p>
+<p align="center"><img width="300" src="https://pixelflare.cc/alicia/dashy/statping" /></p>
 
 #### Options
 
@@ -2033,7 +2173,7 @@ Note, the Group Id is not directly visible in StatPing UI, you can inspect the g
 
 Displays the current downloads/torrents tasks of your Synology NAS
 
-<p align="center"><img width="500" src="https://storage.googleapis.com/as93-screenshots/dashy/synology-downloads.png" /></p>
+<p align="center"><img width="500" src="https://pixelflare.cc/alicia/dashy/synology-downloads" /></p>
 
 #### Options
 
@@ -2070,7 +2210,7 @@ Displays the current downloads/torrents tasks of your Synology NAS
 Fetches data from your [AdGuard Home](https://adguard.com/en/adguard-home/overview.html) instance, and
 displays total number of allowed and blocked queries, plus a pie chart showing breakdown by block type.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/adguard-stats.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/adguard-stats" /></p>
 
 #### Options
 
@@ -2105,7 +2245,7 @@ displays total number of allowed and blocked queries, plus a pie chart showing b
 
 Fetches data from your [AdGuard Home](https://adguard.com/en/adguard-home/overview.html) instance, to display the current status of each of your filter lists. Includes filter name, last updated, number of items, and a link to the list.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/adguard-filters.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/adguard-filters" /></p>
 
 #### Options
 
@@ -2142,7 +2282,7 @@ Fetches data from your [AdGuard Home](https://adguard.com/en/adguard-home/overvi
 
 Fetches data from your [AdGuard Home](https://adguard.com/en/adguard-home/overview.html) instance, and displays the current status (Enabled / Disabled) of AdGuard DNS. Click show more to view detailed info, including upstream DNS provider, active ports, and the status of DNSSEC, EDNS CS, PTR and IPv6.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/adguard-dns.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/adguard-dns" /></p>
 
 #### Options
 
@@ -2179,7 +2319,7 @@ Fetches data from your [AdGuard Home](https://adguard.com/en/adguard-home/overvi
 
 Fetches data from your [AdGuard Home](https://adguard.com/en/adguard-home/overview.html) instance, and displays a list of the most queried, and most blocked domains.
 
-<p align="center"><img width="600" src="https://storage.googleapis.com/as93-screenshots/dashy/adguard-domains.png" /></p>
+<p align="center"><img width="600" src="https://pixelflare.cc/alicia/dashy/adguard-domains" /></p>
 
 #### Options
 
@@ -2224,7 +2364,7 @@ Shows quota usage when quota is enabled for the user or disk usage when not enab
 
 Known issues: the User API incorrectly reports available disk space as total for admin users when quota is not enabled (which usually is the case for admins).
 
-<p align="center"><img width="450" src="https://storage.googleapis.com/as93-screenshots/dashy/nextcloud-user.png" alt="nextcloud-user" /></p>
+<p align="center"><img width="450" src="https://pixelflare.cc/alicia/dashy/nextcloud-user" alt="nextcloud-user" /></p>
 
 #### Options
 
@@ -2259,7 +2399,7 @@ Known issues: the User API incorrectly reports available disk space as total for
 
 Show user statuses for selected users.
 
-<p align="center"><img width="450" src="https://storage.googleapis.com/as93-screenshots/dashy/nextcloud-user-status.png" alt="nextcloud-userstatus" /></p>
+<p align="center"><img width="450" src="https://pixelflare.cc/alicia/dashy/nextcloud-user-status" alt="nextcloud-userstatus" /></p>
 
 #### Options
 
@@ -2274,7 +2414,7 @@ Show user statuses for selected users.
 #### Example
 
 ```yaml
-- type: nextcloud-userstatus
+- type: nextcloud-user-status
   useProxy: true
   options:
     hostname: https://nextcloud.example.com
@@ -2297,7 +2437,7 @@ Show user statuses for selected users.
 
 Displays your notifications and allows deleting them.
 
-<p align="center"><img width="450" src="https://storage.googleapis.com/as93-screenshots/dashy/next-cloud-notifications.png" alt="nextcloud-notifications" /></p>
+<p align="center"><img width="450" src="https://pixelflare.cc/alicia/dashy/next-cloud-notifications" alt="nextcloud-notifications" /></p>
 
 #### Options
 
@@ -2334,7 +2474,7 @@ Displays your notifications and allows deleting them.
 
 Visualises overall memory utilisation and CPU load averages, shows server versions.
 
-<p align="center"><img width="450" src="https://storage.googleapis.com/as93-screenshots/dashy/next-cloud-sysyem.png" alt="nextcloud-system" /></p>
+<p align="center"><img width="450" src="https://pixelflare.cc/alicia/dashy/next-cloud-sysyem" alt="nextcloud-system" /></p>
 
 #### Options
 
@@ -2369,7 +2509,7 @@ Visualises overall memory utilisation and CPU load averages, shows server versio
 
 Shows key usage statistics about your Nextcloud server.
 
-<p align="center"><img width="450" src="https://storage.googleapis.com/as93-screenshots/dashy/nextcloud-stats.png" alt="nextcloud-stats" /></p>
+<p align="center"><img width="450" src="https://pixelflare.cc/alicia/dashy/nextcloud-stats" alt="nextcloud-stats" /></p>
 
 #### Options
 
@@ -2404,7 +2544,7 @@ Shows key usage statistics about your Nextcloud server.
 
 Shows statistics about PHP OPcache performance on your Nextcloud server.
 
-<p align="center"><img width="450" src="https://storage.googleapis.com/as93-screenshots/dashy/nextcloud-php.png" alt="nextcloud-phpopcache" /></p>
+<p align="center"><img width="450" src="https://pixelflare.cc/alicia/dashy/nextcloud-php" alt="nextcloud-phpopcache" /></p>
 
 #### Options
 
@@ -2433,6 +2573,39 @@ Shows statistics about PHP OPcache performance on your Nextcloud server.
 - **Host**: Self-Hosted (see [Nextcloud](https://nextcloud.com))
 - **Privacy**: _See [Nextcloud Privacy Policy](https://nextcloud.com/privacy)_
 
+---
+
+### ntfy stream
+
+Subscribes to topics on a **private** [ntfy](https://docs.ntfy.sh/) server, and shows **new messages** as they arrive.
+
+#### Options
+
+**Field** | **Type** | **Required** | **Description**
+--- | --- | --- | ---
+**`server_url`** | `string` |  Required | The server url
+**`topic`** | `string` |  Required | A topic, or a comma separated list of topics
+**`auth`** | `string` |  optional | An [auth string](https://docs.ntfy.sh/subscribe/api/#authentication). ⚠️ This is sent as query parameter.
+**`title`** | `string` |  optional | A title for the widget.
+
+#### Example
+
+```yaml
+- type: ntfy-stream
+  useProxy: false
+  options:
+    title: NTFY stream
+    server_url: https://myntfy.server.tld
+    topic: alert,warning,mytopic
+```
+
+#### Info
+
+- **CORS**: Disabled
+- **Auth**: Optional
+- **Price**: Free
+- **Host**: [Self-hosted](https://docs.ntfy.sh/install/)
+- **Privacy**: [ntfy Privacy Policy](https://docs.ntfy.sh/privacy/)
 
 ---
 
@@ -2506,7 +2679,7 @@ This will show the list of VMs, with a title and a linked fotter, hiding VM temp
 
 Shows queue information regarding your self hosted Sabnzbd server.
 
-<p align="center"><img width="450" src="https://storage.googleapis.com/as93-screenshots/dashy/sabnzbd.png" alt="Sabnzbd" /></p>
+<p align="center"><img width="450" src="https://pixelflare.cc/alicia/dashy/sabnzbd" alt="Sabnzbd" /></p>
 
 #### Options
 
@@ -2516,6 +2689,7 @@ Shows queue information regarding your self hosted Sabnzbd server.
 **`apiKey`** | `string` |  Required | API key for Sabnzbd access. Located under `Config` -> `General` -> `Security` -> `API Key`.
 **`hideDetails`** | `boolean` |  _Optional_ | Hides extra server queue details.
 **`hideQueue`** | `boolean` |  _Optional_ | Hides the queue list in an expandable dropdown.
+**`pathPrefix`** | `string` |  _Optional_ | Path prefix for the API, with a leading `/`. Defaults to `/sabnzbd`. Set to `''` if your API is served at `/api`.
 
 #### Example
 
@@ -2542,7 +2716,7 @@ Shows queue information regarding your self hosted Sabnzbd server.
 
 Display info from the Gluetun VPN container public IP API. This can show the IP and location data for the exit VPN node.
 
-<p align="center"><img width="380" src="https://storage.googleapis.com/as93-screenshots/dashy/guletn-vpn.png" /></p>
+<p align="center"><img width="380" src="https://pixelflare.cc/alicia/dashy/guletn-vpn" /></p>
 
 #### Options
 
@@ -2575,7 +2749,7 @@ Display info from the Gluetun VPN container public IP API. This can show the IP 
 
 Display the last builds from a [Drone CI](https://www.drone.ci) instance. A self-hosted CI system that uses docker.
 
-<p align="center"><img width="380" src="https://storage.googleapis.com/as93-screenshots/dashy/drone-ci.png" /></p>
+<p align="center"><img width="380" src="https://pixelflare.cc/alicia/dashy/drone-ci" /></p>
 
 #### Options
 
@@ -2589,7 +2763,7 @@ Display the last builds from a [Drone CI](https://www.drone.ci) instance. A self
 #### Example
 
 ```yaml
-- type: drone-io
+- type: drone-ci
   updateInterval: 30
   options:
     host: https://drone.somedomain.com
@@ -2636,7 +2810,7 @@ Displays storage statistics and file listings from a [Filebrowser Quantum](https
   useProxy: true
   options:
     hostname: http://filebrowser.local:8080
-    apiKey: VUE_APP_FILEBROWSER_KEY
+    apiKey: DASHY_FILEBROWSER_KEY
     source: Documents
     path: /
     showRecent: 5
@@ -2652,7 +2826,7 @@ Displays storage statistics and file listings from a [Filebrowser Quantum](https
   useProxy: true
   options:
     hostname: http://filebrowser.local:8080
-    apiKey: VUE_APP_FILEBROWSER_KEY
+    apiKey: DASHY_FILEBROWSER_KEY
     source: Downloads
     showDetailedStats: true
     showRecent: 10
@@ -2713,6 +2887,43 @@ Linkding is a self-hosted bookmarking service, which has a clean interface and i
 
 ---
 
+### Uptime Kuma Status Page
+
+[Uptime Kuma](https://github.com/louislam/uptime-kuma) is an easy-to-use self-hosted monitoring tool.
+This widget displays the status of your Uptime Kuma monitors from a given status page, including their current history, uptime history, response times and recent failures.
+
+#### Options
+
+| **Field**          | **Type** | **Required** | **Description**                                                                   |
+| ------------------ | -------- | ------------ | --------------------------------------------------------------------------------- |
+| **`host`**         | `string` | Required     | The URL of the Uptime Kuma instance                                               |
+| **`slug`**         | `string` | Required     | The slug of the status page                                                       |
+| **`monitorNames`** | `string[]` | _Optional_   | Optional labels to override the monitor names from Uptime Kuma, in the same order as they appear on the status page |
+| **`hideHistory`**  | `boolean` | _Optional_   | Optionally hide the strip of recent heartbeats |
+| **`hideUptime`**   | `boolean` | _Optional_   | Optionally hide the 24-hour uptime percentage |
+| **`hideStatus`**   | `boolean` | _Optional_   | Optionally hide the up/ down status pill |
+| **`statusLabels`** | `object` | _Optional_   | Optional text overrides for the status pill, keyed by status: `up`, `down`, `pending`, `maintenance`, `unknown` |
+
+#### Example
+
+```yaml
+- type: uptime-kuma-status-page
+  useProxy: true
+  options:
+    host: https://uptime.as93.net
+    slug: domain-locker
+```
+
+#### Info
+
+- **CORS**: 🔴 Proxied (Uptime Kuma only sends CORS headers when running in development mode, so `useProxy: true` is required)
+- **Auth**: 🟢 Not Needed
+- **Price**: 🟢 Free
+- **Host**: Self-Hosted (see [Uptime Kuma](https://github.com/louislam/uptime-kuma) )
+- **Privacy**: _See [Uptime Kuma](https://github.com/louislam/uptime-kuma)_
+
+---
+
 ### Uptime Kuma
 
 [Uptime Kuma](https://github.com/louislam/uptime-kuma) is an easy-to-use self-hosted monitoring tool.
@@ -2723,6 +2934,12 @@ Linkding is a self-hosted bookmarking service, which has a clean interface and i
 | ------------ | -------- | ------------ | ------------------------------------------------------------------------ |
 | **`url`**    | `string` | Required     | The URL of the Uptime Kuma instance                                      |
 | **`apiKey`** | `string` | Required     | The API key (see https://github.com/louislam/uptime-kuma/wiki/API-Keys). |
+| **`hideStatus`** | `boolean` | _Optional_ | Optionally hide the up/ down status pill |
+| **`hideResponseTime`** | `boolean` | _Optional_ | Optionally hide the response time |
+| **`hideUptime`** | `boolean` | _Optional_ | Optionally hide the 24-hour uptime percentage |
+| **`statusLabels`** | `object` | _Optional_ | Optional text overrides for the status pill, keyed by status: `up`, `down`, `pending`, `maintenance`, `unknown` |
+
+Each monitor shows its status, response time and 24-hour uptime. Hover a monitor for its 30-day and 1-year uptime, and average response times. Hide any of the columns with the options above.
 
 #### Example
 
@@ -2736,42 +2953,8 @@ Linkding is a self-hosted bookmarking service, which has a clean interface and i
 
 #### Info
 
-- **CORS**: 🟢 Enabled
+- **CORS**: 🔴 Proxied
 - **Auth**: 🟢 Required
-- **Price**: 🟢 Free
-- **Host**: Self-Hosted (see [Uptime Kuma](https://github.com/louislam/uptime-kuma) )
-- **Privacy**: _See [Uptime Kuma](https://github.com/louislam/uptime-kuma)_
-
----
-
-### Uptime Kuma Status Page
-
-[Uptime Kuma](https://github.com/louislam/uptime-kuma) is an easy-to-use self-hosted monitoring tool.
-
-#### Options
-
-| **Field**          | **Type** | **Required** | **Description**                                                                   |
-| ------------------ | -------- | ------------ | --------------------------------------------------------------------------------- |
-| **`host`**         | `string` | Required     | The URL of the Uptime Kuma instance                                               |
-| **`slug`**         | `string` | Required     | The slug of the status page                                                       |
-| **`monitorNames`** | `strins` | _Optional_   | Names of monitored services (in the same order as on the kuma uptime status page) |
-
-#### Example
-
-```yaml
-- type: uptime-kuma-status-page
-  options:
-    host: http://localhost:3001
-    slug: another-beautiful-status-page
-    monitorNames:
-      - "Name1"
-      - "Name2"
-```
-
-#### Info
-
-- **CORS**: 🟢 Enabled
-- **Auth**: 🟢 Not Needed
 - **Price**: 🟢 Free
 - **Host**: Self-Hosted (see [Uptime Kuma](https://github.com/louislam/uptime-kuma) )
 - **Privacy**: _See [Uptime Kuma](https://github.com/louislam/uptime-kuma)_
@@ -2782,14 +2965,15 @@ Linkding is a self-hosted bookmarking service, which has a clean interface and i
 
 [Tactical RMM](https://github.com/amidaware/tacticalrmm) is a self-hosted remote monitoring & management tool.
 
-<p align="center"><a href="https://ibb.co/NVHWpD1"><img src="https://storage.googleapis.com/as93-screenshots/dashy/tactical-rmm.png" alt="Capture" border="0"></a></p>
+<p align="center"><a href="https://github.com/user-attachments/assets/152a7205-e5de-401f-bad8-19063ddfaf3c">
+    <img src="https://github.com/user-attachments/assets/5921d46f-d84c-494d-8aaf-6b20cc592640" alt="Capture" border="0"></a></p>
 
 
 #### Options
 
 | **Field**    | **Type** | **Required** | **Description**                                                          |
 | ------------ | -------- | ------------ | ------------------------------------------------------------------------ |
-| **`url`**    | `string` | Required     | The status endpoint URL (https://api.example.com/core/status/)           |
+| **`url`**    | `string` | Required     | The status endpoint URL (https://api.example.com/core/v2/status/)           |
 | **`token`**  | `string` | Required     | The MON_TOKEN (see https://docs.tacticalrmm.com/tipsntricks/#monitor-your-trmm-instance-via-the-built-in-monitoring-endpoint). |
 
 #### Example
@@ -2799,7 +2983,7 @@ Linkding is a self-hosted bookmarking service, which has a clean interface and i
   useProxy: true
   options:
     token: PkPVKMzbmXgeQDlJWb0WXYvsIk3JvZyadURud2cSTdMia6hUbQ
-    url: https://api.example.com/core/status/
+    url: https://api.example.com/core/v2/status/
 ```
 
 #### Info
@@ -2868,7 +3052,7 @@ Note that if auth is configured, requests must be proxied with `useProxy: true`
 
 #### Screenshot
 
-[![example-screenshot](https://storage.googleapis.com/as93-screenshots/dashy/monitor-board.png)](https://ibb.co/pR6dMZT)
+[![example-screenshot](https://pixelflare.cc/alicia/dashy/monitor-board)](https://ibb.co/pR6dMZT)
 
 ---
 
@@ -2876,7 +3060,7 @@ Note that if auth is configured, requests must be proxied with `useProxy: true`
 
 Live-updating current CPU usage, as a combined average across all cores
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/current-cpu.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/current-cpu" /></p>
 
 #### Example
 
@@ -2892,7 +3076,7 @@ Live-updating current CPU usage, as a combined average across all cores
 
 Speedometer styled version of the Current CPU Usage widget
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/current-cpu-speedometer.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/current-cpu-speedometer" /></p>
 
 #### Example
 
@@ -2908,7 +3092,7 @@ Speedometer styled version of the Current CPU Usage widget
 
 Live-updating CPU usage breakdown per core
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/cpu-per-core.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/cpu-per-core" /></p>
 
 #### Example
 
@@ -2924,7 +3108,7 @@ Live-updating CPU usage breakdown per core
 
 Recent CPU usage history, across all cores, and displayed by user and system
 
-<p align="center"><img width="500" src="https://storage.googleapis.com/as93-screenshots/dashy/cpu-history-chart.png" /></p>
+<p align="center"><img width="500" src="https://pixelflare.cc/alicia/dashy/cpu-history-chart" /></p>
 
 #### Options
 
@@ -2947,7 +3131,7 @@ Recent CPU usage history, across all cores, and displayed by user and system
 
 Real-time memory usage gauge, with more info visible on click
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/current-mem.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/current-mem" /></p>
 
 #### Example
 
@@ -2963,7 +3147,7 @@ Real-time memory usage gauge, with more info visible on click
 
 Speedometer styled version of the Current Memory Usage widget
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/current-mem-speedometer.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/current-mem-speedometer" /></p>
 
 #### Example
 
@@ -2979,7 +3163,7 @@ Speedometer styled version of the Current Memory Usage widget
 
 Recent memory usage chart
 
-<p align="center"><img width="500" src="https://storage.googleapis.com/as93-screenshots/dashy/mem-history-glances.png" /></p>
+<p align="center"><img width="500" src="https://pixelflare.cc/alicia/dashy/mem-history-glances" /></p>
 
 #### Options
 
@@ -3002,7 +3186,7 @@ Recent memory usage chart
 
 List connected disks, showing free / used space and other info (file system, mount point and space available)
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/diskspace-glances.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/diskspace-glances" /></p>
 
 #### Example
 
@@ -3018,7 +3202,7 @@ List connected disks, showing free / used space and other info (file system, mou
 
 Shows real-time read and write speeds and operations per sec for each disk
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/disk-io-glances.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/disk-io-glances" /></p>
 
 #### Example
 
@@ -3034,7 +3218,7 @@ Shows real-time read and write speeds and operations per sec for each disk
 
 Shows the number of processes waiting in the run-queue, averaged across all cores. Displays for past 5, 10 and 15 minutes
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/system-load-glances.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/system-load-glances" /></p>
 
 #### Example
 
@@ -3046,11 +3230,25 @@ Shows the number of processes waiting in the run-queue, averaged across all core
 
 ---
 
+### Uptime
+
+Displays the system uptime fetched from Glances.
+
+#### Example
+
+```yaml
+- type: gl-uptime
+  options:
+    hostname: http://192.168.130.2:61208
+```
+
+---
+
 ### System Load History
 
 Shows recent historical system load, calculated from the number of processes waiting in the run-queue, in 1, 5 and 15 minute intervals, and averaged across all cores. Optionally specify `limit` to set number of results returned, defaults to `500`, max `100000`, but the higher the number the longer the load and render times will be.
 
-<p align="center"><img width="500" src="https://storage.googleapis.com/as93-screenshots/dashy/system-load-history-glances.png" /></p>
+<p align="center"><img width="500" src="https://pixelflare.cc/alicia/dashy/system-load-history-glances" /></p>
 
 #### Example
 
@@ -3066,7 +3264,7 @@ Shows recent historical system load, calculated from the number of processes wai
 
 Lists visible network interfaces, including real-time upload/ download stats
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/network-interfaces-glances.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/network-interfaces-glances" /></p>
 
 #### Example
 
@@ -3082,7 +3280,7 @@ Lists visible network interfaces, including real-time upload/ download stats
 
 Shows amount of data recently uploaded/ downloaded across all network interfaces. Optionally set the `limit` option to specify number historical of data points to return
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/network-traffic-glances.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/network-traffic-glances" /></p>
 
 #### Example
 
@@ -3115,7 +3313,7 @@ Lists recent high resource usage alerts (e.g. CPU, mem, IO, load, temp)
 
 Shows public and private IP address. Note that the ip plugin is not available on all instances of Glances.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/ip-addresses-glances.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/ip-addresses-glances" /></p>
 
 #### Example
 
@@ -3131,10 +3329,9 @@ Shows public and private IP address. Note that the ip plugin is not available on
 
 Displays temperature data from system CPUs.
 
-Note: This widget uses the [`sensors`](https://github.com/nicolargo/glances/blob/develop/glances/plugins/glances_sensors.py) plugin, which is disabled by default, and may cause [performance issues](https://github.com/nicolargo/glances/issues/1664#issuecomment-632063558).
-You'll need to enable the sensors plugin to use this widget, using: `--enable-plugin sensors` when you start Glances.
+Note: This widget uses the Glances [`sensors`](https://glances.readthedocs.io/en/latest/aoa/sensors.html) plugin, which is only available on Linux. If you've disabled it, re-enable it with `--enable-plugin sensors` when you start Glances.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/cpu-temp-glances.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/cpu-temp-glances" /></p>
 
 #### Options
 
@@ -3153,13 +3350,67 @@ You'll need to enable the sensors plugin to use this widget, using: `--enable-pl
 
 ---
 
+### GPU
+
+Displays usage, memory and temperature for each NVIDIA GPU, plus fan speed where available.
+
+Note: This widget uses the [`gpu`](https://github.com/nicolargo/glances/tree/develop/glances/plugins/gpu) plugin, which requires the `py3nvml` library and is limited to NVIDIA chipsets.
+
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/glances-gpu" /></p>
+
+#### Options
+
+**Field** | **Type** | **Required** | **Description**
+--- | --- | --- | ---
+**`units`** | `string` |  _Optional_ | Use `C` to display temperatures in Celsius or `F` to use Fahrenheit. Defaults to `C`.
+
+#### Example
+
+```yaml
+- type: gl-gpu
+  options:
+    hostname: http://192.168.130.2:61208
+    units: C
+```
+
+---
+
+### Compact Metrics
+
+A multi-system overview widget that displays CPU, memory and disk usage for multiple Glances instances in a compact table. Click on a row to see detailed metrics for that system.
+
+#### Options
+
+**Field** | **Type** | **Required** | **Description**
+--- | --- | --- | ---
+**`systems`** | `array` | Required | An array of systems to monitor, each with `header` (display name) and `url` (Glances base URL)
+**`apiVersion`** | `number` | _Optional_ | Glances API version. Defaults to `4`
+**`username`** | `string` | _Optional_ | If Glances is password-protected, specify the username
+**`password`** | `string` | _Optional_ | If Glances is password-protected, specify the password
+
+#### Example
+
+```yaml
+- type: gl-compact-metrics
+  options:
+    systems:
+      - header: Server 1
+        url: http://192.168.1.10:61208
+      - header: Server 2
+        url: http://192.168.1.11:61208
+      - header: NAS
+        url: http://192.168.1.20:61208
+```
+
+---
+
 ## Dynamic Widgets
 
 ### Iframe Widget
 
 Embed any webpage into your dashboard as a widget.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/iframe.gif" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/iframe" /></p>
 
 #### Options
 
@@ -3184,13 +3435,14 @@ Many websites and apps provide their own embeddable widgets. These can be used w
 
 ⚠️ **NOTE:** Use with extreme caution. Embedding a script from an untrustworthy source may have serious unintended consequences.
 
-<p align="center"><img width="400" src="https://storage.googleapis.com/as93-screenshots/dashy/html-embed.png" /></p>
+<p align="center"><img width="400" src="https://pixelflare.cc/alicia/dashy/html-embed" /></p>
 
 #### Options
 
 **Field** | **Type** | **Required** | **Description**
 --- | --- | --- | ---
 **`html`** | `string` |  _Optional_ | HTML contents to render in the widget
+**`htmlSrc`** | `string` |  _Optional_ | A URL (local or remote) to fetch HTML contents from, instead of defining `html`
 **`script`** | `string` |  _Optional_ | Raw JavaScript code to execute (caution)
 **`scriptSrc`** | `string` |  _Optional_ | A URL to JavaScript content (caution)
 **`css`** | `string` |  _Optional_ | Any stylings for widget contents
@@ -3221,6 +3473,15 @@ Or
       scriptSrc: 'https://files.coinmarketcap.com/static/widget/currency.js'
 ```
 
+Or fetch the markup from a file, so it's styled like the rest of your dashboard:
+
+```yaml
+- type: embed
+  options:
+    htmlSrc: /component.html
+    css: 'p { color: var(--widget-text-color); }'
+```
+
 You can also use this widget to display an image, wither locally or from a remote origin.
 
 ```yaml
@@ -3233,9 +3494,91 @@ You can also use this widget to display an image, wither locally or from a remot
 
 ### API Response
 
-Directly output plain-text response from any API-enabled service.
+Display data from any HTTP/JSON API endpoint. Fetch a URL, then declaratively map response fields to labelled, formatted values.
+This was very much inspired by, and is broadly compatible with [Homepage's customapi widget](https://gethomepage.dev/widgets/services/customapi/)
 
-// Coming soon...
+#### Options
+
+**Field** | **Type** | **Required** | **Description**
+--- | --- | --- | ---
+**`url`** | `string` | Required | The full URL of the API endpoint to fetch
+**`refreshInterval`** | `number` | _Optional_ | How often to refetch, in milliseconds. Defaults to `10000` (10s). If omitted, the widget-level `updateInterval` (in seconds) is used instead
+**`username`** | `string` | _Optional_ | Username for HTTP basic auth
+**`password`** | `string` | _Optional_ | Password for HTTP basic auth
+**`method`** | `string` | _Optional_ | HTTP method, e.g. `GET` (default) or `POST`
+**`headers`** | `object` | _Optional_ | An object of custom request headers
+**`requestBody`** | `string` or `object` | _Optional_ | Request body for non-GET methods. Prefer an object. A raw string is JSON-encoded again, so don't pre-stringify
+**`display`** | `string` | _Optional_ | Layout for the fields: `block` (default, label and value on one row) or `list` (value stacked under the label)
+**`mappings`** | `array` | _Optional_ | The fields to display from the response (see below). If omitted, the raw response root is shown
+
+Each item in `mappings` accepts:
+
+**Field** | **Type** | **Required** | **Description**
+--- | --- | --- | ---
+**`field`** | `string` | _Optional_ | Dot-path to the value, e.g. `path.to.key` or `items.0.name`. Omit to use the response root (useful with `size`)
+**`label`** | `string` | _Optional_ | Label shown beside the value
+**`format`** | `string` | _Optional_ | One of `text` (default), `number`, `percent`, `bytes`, `bitrate`, `duration`, `date`, `relativeDate` or `size`
+**`scale`** | `number` or `string` | _Optional_ | Multiply the value before formatting. A number or fraction string, e.g. `1024` or `1/16`
+**`prefix`** | `string` | _Optional_ | Text prepended to the formatted value
+**`suffix`** | `string` | _Optional_ | Text appended to the formatted value
+**`remap`** | `array` | _Optional_ | Swap raw values for display text, e.g. `0` → `Down`. Each entry has `value` and `to`; an entry with `any: true` matches everything else
+**`locale`** | `string` | _Optional_ | Locale for `number`/`percent`/`date`/`relativeDate`, e.g. `nl`. Defaults to the browser locale
+**`dateStyle`** | `string` | _Optional_ | For `date` format. One of `full`, `long` (default), `medium`, `short`
+**`timeStyle`** | `string` | _Optional_ | For `date` format. One of `full`, `long`, `medium`, `short`
+**`style`** | `string` | _Optional_ | For `relativeDate` format. One of `long` (default), `short`, `narrow`
+**`numeric`** | `string` | _Optional_ | For `relativeDate` format. One of `always` (default) or `auto`
+**`additionalField`** | `object` | _Optional_ | A secondary value shown next to the main one. Accepts `field`, `format` (and its options), plus `color` - one of `theme`, `adaptive` (action colour from the value's sign: positive green, negative red), `black` or `white`
+
+Notes:
+- **`percent`** treats the value as an already-computed percentage, so `42` is shown as `42%`
+- **`bytes`** and **`bitrate`** auto-select a unit: `1073741824` → `1 GB`, `2500000` → `2.5 Mbps`
+- **`duration`** shows seconds as a compact time: `3665` → `1h 1m`
+- **`scale`** is applied before formatting, useful for unit conversions — e.g. for an API reporting kilobytes, `scale: 1024` with `format: bytes`
+- **`size`** returns the number of items in an array (or keys in an object) — pair it with an omitted `field` to count the response root
+- For APIs that don't send CORS headers (most self-hosted services), set the widget-level `useProxy: true` to route the request through Dashy's server-side proxy
+
+#### Example
+
+```yaml
+- type: customapi
+  options:
+    url: https://api.github.com/repos/lissy93/dashy
+    refreshInterval: 60000
+    mappings:
+      - field: stargazers_count
+        label: Stars
+        format: number
+      - field: open_issues_count
+        label: Open Issues
+        format: number
+      - field: pushed_at
+        label: Last Push
+        format: relativeDate
+```
+
+Or, human-readable disk usage from a [Glances](https://nicolargo.github.io/glances/) instance:
+
+```yaml
+- type: customapi
+  useProxy: true
+  options:
+    url: http://192.168.0.1:61208/api/4/fs
+    mappings:
+      - field: 0.mnt_point
+        label: Mount
+      - field: 0.used
+        label: Used
+        format: bytes
+      - field: 0.percent
+        label: Used %
+        format: percent
+```
+
+#### Info
+
+- **CORS**: 🟠 Depends on target API (use `useProxy: true` if blocked)
+- **Auth**: 🟠 Optional (basic auth or custom headers)
+- **Price**: 🟢 Free
 
 ---
 
@@ -3251,7 +3594,7 @@ Display data from any service with a Prometheus exporter.
 
 Show live data from an RSS-enabled service. The only required parameter is `rssUrl`, which is the URL to the ATOM feed. See [RSS Widget](#rss-feed) for full list of available options.
 
-<p align="center"><img width="700" src="https://storage.googleapis.com/as93-screenshots/dashy/data-feed.png" /></p>
+<p align="center"><img width="700" src="https://pixelflare.cc/alicia/dashy/data-feed" /></p>
 
 #### Example
 
@@ -3314,7 +3657,7 @@ Note that if you have many widgets, and set them to continuously update frequent
 
 If a widget fails to make a data request, and the console shows a CORS error, this means the server is blocking client-side requests.
 
-Dashy has a built-in CORS proxy ([`services/cors-proxy.js`](https://github.com/Lissy93/dashy/blob/master/services/cors-proxy.js)), which will be used automatically by some widgets, or can be forced to use by other by setting the `useProxy` option.
+Dashy has a built-in CORS proxy ([`services/endpoints/cors-proxy.js`](https://github.com/Lissy93/dashy/blob/master/services/endpoints/cors-proxy.js)), which will be used automatically by some widgets, or can be forced to use by other by setting the `useProxy` option.
 
 For example:
 
@@ -3335,41 +3678,69 @@ Vary: Origin
 
 ---
 
+### Ignoring Certificate Errors
+
+If you're calling a local service with a self-signed certificate, then you'll get an error (like `UNABLE_TO_VERIFY_LEAF_SIGNATURE` or `ERR_TLS_CERT_ALTNAME_INVALID`).
+
+If you trust the host, you can choose to skip certificate verification for that widget, by setting `allowInsecure: true`, this will fix your issue.
+
+Note that this only works if `useProxy: true` is also set, since browsers don't allow you to skip cert checks.
+
+
+```yaml
+widgets:
+- type: customapi
+  useProxy: true
+  allowInsecure: true
+  options:
+    url: https://tool.ad.local/api/status
+```
+
+> [!WARNING]
+> With verification off, nothing checks that you're talking to the server you think you are. Any headers you've set on the widget (API keys, basic auth) are sent over that unverified connection. Prefer fixing the certificate, or adding your CA with `NODE_EXTRA_CA_CERTS`, where you can.
+
+---
+
 ### Handling Secrets
 
-Some widgets require you to pass potentially sensetive info such as API keys. The `conf.yml` is not ideal for this, as it's stored in plaintext.
-Instead, for secrets you should use environmental vairables.
+Some widgets require you to pass potentially sensitive info such as API keys. The `conf.yml` is not ideal for this, as it's stored in plaintext. Instead, for secrets you should use environment variables.
 
-You can do this, by setting the environmental variable name as the value, instead of the actual key, and then setting that env var in your container or local environment.
+In your widget options, set the value to the name of an environment variable starting with `DASHY_` (or `VITE_APP_` / `VUE_APP_` for backwards compatibility). The Dashy server will substitute it with the matching `process.env` value when proxying the request.
 
-The key can be named whatever you like, but it must start with `VUE_APP_` (to be picked up by Vue). If you need to update any of these values, a rebuild is required (this can be done under the Config menu in the UI, or by running `yarn build` then restarting the container).
+The widget must be set to route through the Dashy server with `useProxy: true`. Without this, the placeholder is sent directly to the upstream API and will fail. Substitution covers the request URL, headers and body, so any auth pattern (Bearer, Basic, query param, POST body) works.
 
-For more infomation about setting and managing your environmental variables, see [Management Docs --> Environmental Variables](/docs/management.md#passing-in-environmental-variables).
+For more information about setting and managing your environment variables, see [Management Docs --> Environmental Variables](/docs/management.md#passing-in-environmental-variables).
 
 For example:
 
 ```yaml
 - type: weather
+  useProxy: true
   options:
-    apiKey: VUE_APP_WEATHER_TOKEN
+    apiKey: DASHY_WEATHER_TOKEN
     city: London
     units: metric
     hideDetails: true
 ```
 
-Then, set `VUE_APP_WEATHER_TOKEN='xxx'`
+Then set `DASHY_WEATHER_TOKEN='xxx'` in your container or local environment, and restart Dashy. To rotate the value, just update the env var and restart. No rebuild required.
+
+> [!NOTE]
+> Only env vars starting with `DASHY_`, `VITE_APP_` or `VUE_APP_` are eligible for substitution. Other server-side env vars are never exposed.
+>
+> If you build Dashy from source yourself, `VITE_APP_*` and `DASHY_*` vars set at build time are also baked into the bundle by Vite, which works without `useProxy: true`.
 
 ---
 
 ### Setting Timeout
 
-If the endpoint you are requesting data from is slow to respond, you may see a timeout error in the console. This can easily be fixed by specifying the `timeout` property on the offending widget. This should be an integer value, in milliseconds. By default timeout is `2500` ms (2½ seconds).
+If the endpoint you are requesting data from is slow to respond, you may see a timeout error in the console. This can easily be fixed by specifying the `timeout` property on the offending widget. This should be an integer value, in milliseconds. By default timeout is `50000` ms (50 seconds).
 
 For example:
 
 ```yaml
 - type: gl-current-cpu
-  timeout: 8000
+  timeout: 90000
   options:
     hostname: https://glances.dns-device.local
 ```

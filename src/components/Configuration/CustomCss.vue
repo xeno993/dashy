@@ -7,7 +7,7 @@
       <Button class="save-button" :click="save">{{ $t('config.css-save-btn') }}</Button>
       <p class="quick-note">
         <b>{{ $t('config.css-note-label') }}:</b>
-        {{ $t('config.css-note-l1') }} {{ $t('config.css-note-l2') }} {{ $t('config.css-note-l3') }}
+        {{ $t('config.css-note-l2') }} {{ $t('config.css-note-l3') }}
       </p>
     </div>
     <!-- Theme Selector -->
@@ -28,7 +28,9 @@ import CustomThemeMaker from '@/components/Settings/CustomThemeMaker';
 import ThemeSelector from '@/components/Settings/ThemeSelector';
 import Button from '@/components/FormElements/Button';
 import StoreKeys from '@/utils/StoreMutations';
-import { localStorageKeys, theme as defaultTheme } from '@/utils/defaults';
+import { theme as defaultTheme } from '@/utils/config/defaults';
+import { configScope } from '@/utils/config/ConfigHelpers';
+import { applyCustomCss } from '@/utils/Theming';
 
 export default {
   name: 'StyleEditor',
@@ -60,30 +62,19 @@ export default {
       const css = this.customCss.replace(/<\/?[^>]+(>|$)/g, '');
       this.$store.commit(StoreKeys.UPDATE_CUSTOM_CSS, css);
       this.saveToBrowser(css);
-      this.injectToPage(css);
+      applyCustomCss(css);
       this.showSuccessMsg();
-      if (css === '') this.reloadPage();
     },
-    /* Formats CSS, and applies it to page */
-    injectToPage(userStyles) {
-      const cleanedCss = userStyles.replace(/<\/?[^>]+(>|$)/g, '');
-      const style = document.createElement('style');
-      style.textContent = cleanedCss;
-      document.head.append(style);
-    },
-    /* Saves custom CSS local storage */
+    /* Saves custom CSS to localStorage, scoped to the active page */
     saveToBrowser(css) {
-      const localAppConfig = JSON.parse(localStorage.getItem(localStorageKeys.APP_CONFIG) || '{}');
+      const key = configScope(this.$store.state.currentConfigInfo.confId).APP_CONFIG;
+      const localAppConfig = JSON.parse(localStorage.getItem(key) || '{}');
       localAppConfig.customCss = css;
-      localStorage.setItem(localStorageKeys.APP_CONFIG, JSON.stringify(localAppConfig));
-    },
-    /* Reload the page (only called if removing styles) */
-    reloadPage() {
-      setTimeout(() => { location.reload(); }, 1500); // eslint-disable-line no-restricted-globals
+      localStorage.setItem(key, JSON.stringify(localAppConfig));
     },
     /* Show success toast and lot update */
     showSuccessMsg() {
-      this.$toasted.show('Changes saved successfully');
+      this.$toast('Changes saved successfully');
     },
   },
 };
@@ -97,6 +88,7 @@ div.css-editor-outer {
   padding-bottom: 1rem;
   display: flex;
   flex-direction: column;
+  color: var(--foreground);
 
   .style-section {
     padding: 1rem;
@@ -156,6 +148,7 @@ p.quick-note {
 
 // Base Theme Selector
 .base-theme-wrapper {
+  margin: 0 auto;
   span.theme-label {
     display: none;
   }

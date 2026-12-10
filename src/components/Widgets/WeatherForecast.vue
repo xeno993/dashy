@@ -33,7 +33,7 @@
 <script>
 import WidgetMixin from '@/mixins/WidgetMixin';
 import { capitalize } from '@/utils/MiscHelpers';
-import { widgetApiEndpoints } from '@/utils/defaults';
+import { widgetApiEndpoints } from '@/utils/config/defaults';
 
 export default {
   mixins: [WidgetMixin],
@@ -56,8 +56,18 @@ export default {
       return this.options.numDays || 6;
     },
     endpoint() {
-      const { apiKey, city } = this.options;
-      const params = `?q=${city}&cnt=${this.numDays}&units=${this.units}&appid=${apiKey}`;
+      const apiKey = this.parseAsEnvVar(this.options.apiKey);
+      const { city, cityId, lat, lon } = this.options;
+      const cnt = this.numDays * 8; // API returns 3-hourly entries; request enough to cover numDays
+      let locationParams;
+      if (lat && lon) {
+        locationParams = `lat=${lat}&lon=${lon}`;
+      } else if (cityId) {
+        locationParams = `id=${cityId}`;
+      } else {
+        locationParams = `q=${city}`;
+      }
+      const params = `?${locationParams}&cnt=${cnt}&units=${this.units}&appid=${apiKey}`;
       return `${widgetApiEndpoints.weatherForecast}${params}`;
     },
     tempDisplayUnits() {
@@ -89,13 +99,17 @@ export default {
     fetchData() {
       this.makeRequest(this.endpoint).then(this.processData);
     },
-    /* Process the results from the Axios request */
+    /* Process the results from the Axios request, deduplicating by date */
     processData(dataList) {
+      const seenDates = {};
       const uiWeatherData = [];
-      dataList.list.forEach((day, index) => {
+      dataList.list.forEach((day) => {
+        const date = this.dateFromStamp(day.dt);
+        if (seenDates[date] || uiWeatherData.length >= this.numDays) return;
+        seenDates[date] = true;
         uiWeatherData.push({
-          index,
-          date: this.dateFromStamp(day.dt),
+          index: uiWeatherData.length,
+          date,
           icon: day.weather[0].icon,
           main: day.weather[0].main,
           description: day.weather[0].description,
@@ -137,13 +151,15 @@ export default {
     /* Display weather description and Click for more note on hover */
     tooltip(text) {
       const content = `${text ? capitalize(text) : ''}\nClick for more Info`;
-      return { content, trigger: 'hover focus', delay: 250 };
+      return { content };
     },
     /* Validate input props, and print warning if incorrect */
     checkProps() {
       const ops = this.options;
       if (!ops.apiKey) this.error('Missing API key for OpenWeatherMap');
-      if (!ops.city) this.error('A city name is required to fetch weather');
+      if (!ops.city && !ops.cityId && !(ops.lat && ops.lon)) {
+        this.error('A city name, city ID or lat + lon is required to fetch weather');
+      }
       if (ops.units && ops.units !== 'metric' && ops.units !== 'imperial') {
         this.error('Invalid units specified, must be either \'metric\' or \'imperial\'');
       }

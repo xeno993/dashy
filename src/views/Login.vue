@@ -38,7 +38,7 @@
         v-model="timeout"
         :selectOnTab="true"
         :options="dropDownMenu"
-        :map-keydown="(map) => ({ ...map, 13: () => this.submitLogin() })"
+        :map-keydown="(map) => ({ ...map, 13: () => submitLogin() })"
         class="login-time-dropdown"
       />
       <Button class="login-button" :click="submitLogin">
@@ -48,9 +48,17 @@
         <p :class="`login-error-message ${status}`" v-show="message">{{ message }}</p>
       </transition>
     </form>
+    <!-- OIDC sign-in -->
+    <form class="login-form" v-if="isOidcEnabled && !isUserAlreadyLoggedIn">
+      <h2 class="login-title">{{ $t('login.oidc-label') }}</h2>
+      <Button class="login-button" :click="oidcLogin">
+        {{ $t('login.oidc-login-button') }}
+      </Button>
+    </form>
     <!-- Guest login form -->
     <form class="guest-form"
-      v-if="isGuestAccessEnabled && !isUserAlreadyLoggedIn && isAuthenticationEnabled">
+      v-if="isGuestAccessEnabled && !isUserAlreadyLoggedIn
+        && (isAuthenticationEnabled || isOidcEnabled)">
       <h2 class="login-title">{{ $t('login.guest-label') }}</h2>
       <Button class="login-button" :click="guestLogin">
         {{ $t('login.proceed-guest-button') }}
@@ -61,7 +69,7 @@
       </p>
     </form>
     <!-- Edge case - guest mode enabled, but no users configured -->
-    <div class="not-configured" v-if="!isAuthenticationEnabled">
+    <div class="not-configured" v-if="!isAuthenticationEnabled && !isOidcEnabled">
       <h2>{{ $t('login.error') }}</h2>
       <p>{{ $t('login.error-no-user-configured') }}</p>
       <Button class="login-button" :click="guestLogin">
@@ -75,15 +83,18 @@
 import router from '@/router';
 import Button from '@/components/FormElements/Button';
 import Input from '@/components/FormElements/Input';
-import Defaults, { localStorageKeys } from '@/utils/defaults';
-import { InfoHandler, WarningInfoHandler, InfoKeys } from '@/utils/ErrorHandler';
+import Keys from '@/utils/StoreMutations';
+import { localStorageKeys } from '@/utils/config/defaults';
+import { InfoHandler, WarningInfoHandler, InfoKeys } from '@/utils/logging/ErrorHandler';
 import {
   checkCredentials,
   login,
   isLoggedIn,
   logout,
   isGuestAccessEnabled,
-} from '@/utils/Auth';
+  getLogoutRedirectUrl,
+} from '@/utils/auth/Auth';
+import { isOidcEnabled, oidcSignIn } from '@/utils/auth/OidcAuth';
 
 export default {
   name: 'login',
@@ -132,11 +143,16 @@ export default {
       return Array.isArray(auth) ? auth : auth.users || [];
     },
     isUserAlreadyLoggedIn() {
+      // For OIDC there are no configured users, so the session itself is the check
+      if (this.isOidcEnabled) return Boolean(isLoggedIn() && this.existingUsername);
       const loggedIn = (!this.users || this.users.length === 0 || isLoggedIn());
       return (loggedIn && this.existingUsername);
     },
     isGuestAccessEnabled() {
       return isGuestAccessEnabled();
+    },
+    isOidcEnabled() {
+      return isOidcEnabled();
     },
     isAuthenticationEnabled() {
       return (this.appConfig && this.appConfig.auth && this.users.length > 0);
@@ -158,21 +174,26 @@ export default {
       this.status = response.correct ? 'success' : 'error';
       if (response.correct) { // Yay, credentials were correct :)
         login(this.username, this.password, timeout); // Login, to set the cookie
+        this.$store.commit(Keys.AUTH_CHANGED); // Trigger reactive auth-dependent getters
         this.goHome();
         InfoHandler(`Succesfully signed in as ${this.username}`, InfoKeys.AUTH);
       } else {
         WarningInfoHandler('Unable to Sign In', InfoKeys.AUTH, this.message);
       }
     },
+    /* Sends the user to their OIDC provider, to sign in */
+    oidcLogin() {
+      oidcSignIn();
+    },
     /* Calls function to double-check guest access enabled, then log in as guest */
     guestLogin() {
       const isAllowed = this.isGuestAccessEnabled;
       if (isAllowed) {
-        this.$toasted.show(this.$t('login.logged-in-guest'), { className: 'toast-success' });
+        this.$toast.success(this.$t('login.logged-in-guest'));
         InfoHandler('Logged in as Guest', InfoKeys.AUTH);
         this.goHome();
       } else {
-        this.$toasted.show(this.$t('login.error-guest-access'), { className: 'toast-error' });
+        this.$toast.error(this.$t('login.error-guest-access'));
         WarningInfoHandler('Guest Access Not Allowed', InfoKeys.AUTH);
       }
     },
@@ -181,7 +202,12 @@ export default {
       logout();
       this.status = 'success';
       this.message = 'Logging out...';
-      this.refreshPage();
+      const redirectUrl = getLogoutRedirectUrl();
+      if (redirectUrl) {
+        setTimeout(() => { window.location.href = redirectUrl; }, 250);
+      } else {
+        this.refreshPage();
+      }
     },
     /* Logged in user redirects to home page */
     stayLoggedIn() {
@@ -191,7 +217,7 @@ export default {
     },
     /* Refreshes the page */
     refreshPage() {
-      setTimeout(() => { location.reload(); }, 250); // eslint-disable-line no-restricted-globals
+      setTimeout(() => { location.reload(); }, 250);  
     },
     /* Redirects to the homepage */
     goHome() {
@@ -199,15 +225,9 @@ export default {
         router.push({ path: '/' });
       }, 250);
     },
-    /* Since Theme setter isn't loaded at this point, we must manually get and apply users theme */
-    setTheme() {
-      const theme = localStorage[localStorageKeys.THEME] || Defaults.theme;
-      document.getElementsByTagName('html')[0].setAttribute('data-theme', theme);
-    },
   },
   created() {
-    this.setTheme();
-    setTimeout(() => { this.timeout = this.dropDownMenu[0]; }, 1); //eslint-disable-line
+    setTimeout(() => { this.timeout = this.dropDownMenu[0]; }, 1);  
   },
 };
 

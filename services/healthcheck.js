@@ -4,9 +4,16 @@
  * Note that exiting with code 1 indicates failure, and 0 is success
  */
 
-const isSsl = !!process.env.SSL_PRIV_KEY_PATH && !!process.env.SSL_PUB_KEY_PATH;
+const fs = require('fs');
+/* setting default paths for public and pvt keys to match of ssl-server.js */
+const httpsCerts = {
+  private: process.env.SSL_PRIV_KEY_PATH || '/etc/ssl/certs/dashy-priv.key',
+  public: process.env.SSL_PUB_KEY_PATH || '/etc/ssl/certs/dashy-pub.pem',
+};
 
-// eslint-disable-next-line import/no-dynamic-require
+/* Check if either if simular conditions exist that would of had ssl-server.js to enable ssl */
+const isSsl = !!fs.existsSync(httpsCerts.private) && !!fs.existsSync(httpsCerts.public);
+
 const http = require(isSsl ? 'https' : 'http');
 
 /* Location of the server to test */
@@ -25,7 +32,7 @@ const agent = new http.Agent({
 });
 
 const requestOptions = {
-  host, port, timeout, agent,
+  host, port, timeout, agent, path: '/healthz',
 };
 
 const startTime = new Date(); // Initialize timestamp to calculate time taken
